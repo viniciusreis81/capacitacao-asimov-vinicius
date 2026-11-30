@@ -1,6 +1,8 @@
 import {
   DadosTarefa,
+  Etiqueta,
   NovaTarefaInput,
+  PrazoEntrada,
   PrioridadeTarefa,
   StatusTarefa,
 } from "./types";
@@ -13,6 +15,8 @@ export class Tarefa {
   private _descricao?: string;
   private _status: StatusTarefa;
   private _prioridade: PrioridadeTarefa;
+  private _etiquetas: Etiqueta[];
+  private _prazo?: Date;
   private _concluidaEm?: Date;
 
   constructor(id: string, dados: NovaTarefaInput) {
@@ -27,6 +31,18 @@ export class Tarefa {
     this._descricao = dados.descricao?.trim() || undefined;
     this._status = StatusTarefa.Pendente;
     this._prioridade = dados.prioridade;
+    this._etiquetas = [];
+  
+
+  if (dados.etiquetas) {
+      for (const etiqueta of dados.etiquetas) {
+        this.adicionarEtiqueta(etiqueta);
+      }
+    }
+
+    if (dados.prazo !== undefined) {
+      this._prazo = this.converterPrazo(dados.prazo);
+    }
   }
 
   public get titulo(): string {
@@ -43,6 +59,14 @@ export class Tarefa {
 
   public get prioridade(): PrioridadeTarefa {
     return this._prioridade;
+  }
+
+  public get etiquetas(): readonly Etiqueta[] {
+    return [...this._etiquetas];
+  }
+
+  public get prazo(): Date | undefined {
+    return this._prazo ? new Date(this._prazo.getTime()) : undefined;
   }
 
   public get concluidaEm(): Date | undefined {
@@ -64,6 +88,29 @@ export class Tarefa {
     this._concluidaEm = new Date();
   }
 
+  public adicionarEtiqueta(etiqueta: Etiqueta): boolean {
+    const normalizada = etiqueta.trim().toLowerCase();
+    if (!normalizada || this._etiquetas.includes(normalizada)) {
+      return false;
+    }
+    this._etiquetas.push(normalizada);
+    return true;
+  }
+
+  public removerEtiqueta(etiqueta: Etiqueta): boolean {
+    const normalizada = etiqueta.trim().toLowerCase();
+    const indice = this._etiquetas.indexOf(normalizada);
+    if (indice === -1) {
+      return false;
+    }
+    this._etiquetas.splice(indice, 1);
+    return true;
+  }
+
+  public definirPrazo(novoPrazo: PrazoEntrada): void {
+    this._prazo = this.converterPrazo(novoPrazo);
+  }
+
   public toDados(): DadosTarefa {
     return {
       id: this.id,
@@ -71,10 +118,28 @@ export class Tarefa {
       descricao: this._descricao,
       status: this._status,
       prioridade: this._prioridade,
-      etiquetas: [],
-      prazo: undefined,
+      etiquetas: this.etiquetas,
+      prazo: this.prazo,
       criadaEm: this.criadaEm,
       concluidaEm: this.concluidaEm,
     };
+  }
+
+  private converterPrazo(prazo: PrazoEntrada): Date {
+    if (prazo instanceof Date) {
+      if (Number.isNaN(prazo.getTime())) {
+        throw new Error("A data informada para o prazo é inválida.");
+      }
+      return new Date(prazo.getTime());
+    }
+
+    const textoData = prazo.includes("T") ? prazo : `${prazo}T00:00:00`;
+    const dataConvertida = new Date(textoData);
+
+    if (Number.isNaN(dataConvertida.getTime())) {
+      throw new Error(`Prazo inválido: "${prazo}". Use o formato AAAA-MM-DD.`);
+    }
+
+    return dataConvertida;
   }
 }
