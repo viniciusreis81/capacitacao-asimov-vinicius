@@ -1,6 +1,7 @@
 import { GerenciadorTarefas } from "./GerenciadorTarefas";
 import { PrioridadeTarefa, StatusPrazo } from "./types";
 import { StatusTarefa } from "./types";
+import { RepositorioTarefasStorage } from "./storage";
 
 import {
   buscarPorTermo,
@@ -126,3 +127,19 @@ console.log(
   "Busca por 'generics':",
   busca.map((item) => item.id)
 );
+
+console.log("\n=== 7. TESTANDO PERSISTÊNCIA TIPADA (storage.ts) ===");
+const repositorio = new RepositorioTarefasStorage();
+const salvo = repositorio.salvar(todas);
+console.log("Tarefas salvas no storage:", salvo);
+
+const carregado = repositorio.carregar();
+if (carregado.ok) {
+  console.log(
+    "Tarefas restauradas com tipos validados:",
+    carregado.dados.map(
+      (item) =>
+        `${item.id} | ${item.status} | criadaEm instanceof Date: ${item.criadaEm instanceof Date}`
+    )
+  );
+}
