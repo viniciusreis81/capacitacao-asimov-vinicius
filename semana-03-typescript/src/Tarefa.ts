@@ -24,8 +24,8 @@ export class Tarefa {
   constructor(id: string, dados: NovaTarefaInput) {
     const tituloLimpo = dados.titulo.trim();
     if (!validarTitulo(tituloLimpo)) {
-       throw new Error("O título da tarefa deve ter pelo menos 3 caracteres.");
-     } 
+      throw new Error("O título da tarefa deve ter pelo menos 3 caracteres.");
+    }
 
     this.id = id;
     this.criadaEm = new Date();
@@ -34,9 +34,8 @@ export class Tarefa {
     this._status = StatusTarefa.Pendente;
     this._prioridade = dados.prioridade;
     this._etiquetas = [];
-  
 
-  if (dados.etiquetas) {
+    if (dados.etiquetas) {
       for (const etiqueta of dados.etiquetas) {
         this.adicionarEtiqueta(etiqueta);
       }
@@ -72,12 +71,16 @@ export class Tarefa {
   }
 
   public get concluidaEm(): Date | undefined {
-    return this._concluidaEm ? new Date(this._concluidaEm.getTime()) : undefined;
+    return this._concluidaEm
+      ? new Date(this._concluidaEm.getTime())
+      : undefined;
   }
 
   public iniciar(): void {
     if (this._status === StatusTarefa.Concluida) {
-      throw new Error("Não é possível iniciar uma tarefa que já foi concluída.");
+      throw new Error(
+        "Não é possível iniciar uma tarefa que já foi concluída."
+      );
     }
     this._status = StatusTarefa.EmAndamento;
   }

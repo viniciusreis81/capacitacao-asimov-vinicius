@@ -18,7 +18,8 @@ console.log("=== 1. CRIANDO TAREFAS (COM ETIQUETAS E PRAZOS) ===");
 
 const t1 = gerenciador.criarTarefa({
   titulo: "  Entregar projeto TypeScript da Semana 3  ",
-  descricao: "Modelagem estrita com enums, interfaces, generics e encapsulamento",
+  descricao:
+    "Modelagem estrita com enums, interfaces, generics e encapsulamento",
   prioridade: PrioridadeTarefa.Alta,
   etiquetas: ["  TypeScript ", "ASIMOV", "typescript"],
   prazo: "2026-12-01",
@@ -68,7 +69,10 @@ for (const statusPrazo of [
   StatusPrazo.NoPrazo,
   StatusPrazo.SemPrazo,
 ]) {
-  const tarefasDoStatus = gerenciador.listarPorStatusPrazo(statusPrazo, dataReferencia);
+  const tarefasDoStatus = gerenciador.listarPorStatusPrazo(
+    statusPrazo,
+    dataReferencia
+  );
   console.log(
     `- ${statusPrazo}: ${tarefasDoStatus.length} tarefa(s) -> [${tarefasDoStatus.map((item) => item.id).join(", ")}]`
   );
@@ -97,7 +101,9 @@ if (removida.ok) {
 console.log("\n=== 5. LISTAGEM ORDENADA POR PRIORIDADE ===");
 const porPrioridade = gerenciador.listarOrdenadas("prioridade");
 for (const item of porPrioridade) {
-  console.log(`- [${item.prioridade}] ${item.id}: ${item.titulo} (${item.status})`);
+  console.log(
+    `- [${item.prioridade}] ${item.id}: ${item.titulo} (${item.status})`
+  );
 }
 
 console.log("\n=== 6. TESTANDO MÓDULO DE UTILITÁRIOS (utils.ts) ===");

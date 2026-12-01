@@ -37,7 +37,9 @@ export class GerenciadorTarefas {
       return { ok: true, dados: novaTarefa.toDados() };
     } catch (erro) {
       const mensagem =
-        erro instanceof Error ? erro.message : "Erro inesperado ao criar tarefa.";
+        erro instanceof Error
+          ? erro.message
+          : "Erro inesperado ao criar tarefa.";
       return { ok: false, erro: mensagem };
     }
   }
@@ -67,7 +69,10 @@ export class GerenciadorTarefas {
   public removerTarefa(id: string): ResultadoOperacao<string> {
     const removida = this.tarefas.delete(id);
     if (!removida) {
-      return { ok: false, erro: `Tarefa com ID "${id}" não encontrada para remoção.` };
+      return {
+        ok: false,
+        erro: `Tarefa com ID "${id}" não encontrada para remoção.`,
+      };
     }
     return { ok: true, dados: id };
   }
@@ -93,11 +98,11 @@ export class GerenciadorTarefas {
   }
 
   public listarPorEtiqueta(etiqueta: Etiqueta): DadosTarefa[] {
-  const etiquetaNormalizada = normalizarEtiqueta(etiqueta);
+    const etiquetaNormalizada = normalizarEtiqueta(etiqueta);
 
-  return Array.from(this.tarefas.values())
-    .filter((tarefa) => tarefa.etiquetas.includes(etiquetaNormalizada))
-    .map((tarefa) => tarefa.toDados());
+    return Array.from(this.tarefas.values())
+      .filter((tarefa) => tarefa.etiquetas.includes(etiquetaNormalizada))
+      .map((tarefa) => tarefa.toDados());
   }
 
   public calcularStatusPrazo(

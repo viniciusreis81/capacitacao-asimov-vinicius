@@ -19,7 +19,7 @@ export enum StatusPrazo {
 
 export type Etiqueta = string;
 
-// Data limite opcional 
+// Data limite opcional
 export type PrazoEntrada = Date | string;
 
 export type CampoOrdenacao = "prioridade" | "prazo" | "titulo" | "status";
@@ -44,7 +44,6 @@ export interface DadosTarefa {
   concluidaEm?: Date;
 }
 
-// Tipo genérico 
+// Tipo genérico
 export type ResultadoOperacao<T> =
-  | { ok: true; dados: T }
-  | { ok: false; erro: string };
+  { ok: true; dados: T } | { ok: false; erro: string };

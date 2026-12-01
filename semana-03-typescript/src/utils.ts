@@ -1,9 +1,4 @@
-import {
-  DadosTarefa,
-  Etiqueta,
-  PrioridadeTarefa,
-  StatusTarefa,
-} from "./types";
+import { DadosTarefa, Etiqueta, PrioridadeTarefa, StatusTarefa } from "./types";
 
 const PESO_PRIORIDADE: Record<PrioridadeTarefa, number> = {
   [PrioridadeTarefa.Baixa]: 1,
