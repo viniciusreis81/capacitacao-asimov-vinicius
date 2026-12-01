@@ -10,7 +10,7 @@ export default defineConfig([
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    files: ["src/**/*.ts"],
+    files: ["src/**/*.ts", "tests/**/*.ts"],
     languageOptions: {
       parserOptions: {
         allowUnsupportedTSVersions: true,

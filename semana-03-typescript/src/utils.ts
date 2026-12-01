@@ -61,15 +61,19 @@ export function buscarPorTermo(
   tarefas: readonly DadosTarefa[],
   termo: string
 ): DadosTarefa[] {
-  const termoLimpo = termo.trim().toLowerCase();
-  if (!termoLimpo) {
-    return [];
+  const termoNormalizado = termo.trim().toLowerCase();
+  if (!termoNormalizado) {
+    return [...tarefas];
   }
 
   return tarefas.filter((tarefa) => {
-    const noTitulo = tarefa.titulo.toLowerCase().includes(termoLimpo);
-    const naDescricao =
-      tarefa.descricao?.toLowerCase().includes(termoLimpo) ?? false;
-    return noTitulo || naDescricao;
+    const noTitulo = tarefa.titulo.toLowerCase().includes(termoNormalizado);
+    const noDescricao =
+      tarefa.descricao?.toLowerCase().includes(termoNormalizado) ?? false;
+    const nasEtiquetas = tarefa.etiquetas.some((etiqueta) =>
+      etiqueta.toLowerCase().includes(termoNormalizado)
+    );
+
+    return noTitulo || noDescricao || nasEtiquetas;
   });
 }
