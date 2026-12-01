@@ -1,5 +1,16 @@
 import { GerenciadorTarefas } from "./GerenciadorTarefas";
 import { PrioridadeTarefa, StatusPrazo } from "./types";
+import { StatusTarefa } from "./types";
+
+import {
+  buscarPorTermo,
+  contarPorStatus,
+  filtrarPorStatus,
+  formatarData,
+  normalizarEtiqueta,
+  ordenarPorPrioridade,
+  validarTitulo,
+} from "./utils";
 
 const gerenciador = new GerenciadorTarefas();
 
@@ -88,3 +99,24 @@ const porPrioridade = gerenciador.listarOrdenadas("prioridade");
 for (const item of porPrioridade) {
   console.log(`- [${item.prioridade}] ${item.id}: ${item.titulo} (${item.status})`);
 }
+
+console.log("\n=== 6. TESTANDO MÓDULO DE UTILITÁRIOS (utils.ts) ===");
+const todas = gerenciador.listarTodas();
+
+console.log("Título 'TS' é válido?", validarTitulo("TS"));
+console.log("Etiqueta normalizada:", normalizarEtiqueta("  BackEnd  "));
+console.log("Contagem por status:", contarPorStatus(todas));
+
+const pendentes = filtrarPorStatus(todas, StatusTarefa.Pendente);
+console.log(
+  "Pendentes ordenadas por prioridade:",
+  ordenarPorPrioridade(pendentes).map(
+    (item) => `${item.id} (${formatarData(item.prazo)})`
+  )
+);
+
+const busca = buscarPorTermo(todas, "generics");
+console.log(
+  "Busca por 'generics':",
+  busca.map((item) => item.id)
+);
