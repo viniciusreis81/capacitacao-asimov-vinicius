@@ -1,3 +1,5 @@
+import { normalizarEtiqueta, validarTitulo } from "./utils";
+
 import {
   DadosTarefa,
   Etiqueta,
@@ -21,9 +23,9 @@ export class Tarefa {
 
   constructor(id: string, dados: NovaTarefaInput) {
     const tituloLimpo = dados.titulo.trim();
-    if (tituloLimpo.length < 3) {
-      throw new Error("O título da tarefa deve ter pelo menos 3 caracteres.");
-    }
+    if (!validarTitulo(tituloLimpo)) {
+       throw new Error("O título da tarefa deve ter pelo menos 3 caracteres.");
+     } 
 
     this.id = id;
     this.criadaEm = new Date();
@@ -89,7 +91,7 @@ export class Tarefa {
   }
 
   public adicionarEtiqueta(etiqueta: Etiqueta): boolean {
-    const normalizada = etiqueta.trim().toLowerCase();
+    const normalizada = normalizarEtiqueta(etiqueta);
     if (!normalizada || this._etiquetas.includes(normalizada)) {
       return false;
     }
@@ -98,7 +100,7 @@ export class Tarefa {
   }
 
   public removerEtiqueta(etiqueta: Etiqueta): boolean {
-    const normalizada = etiqueta.trim().toLowerCase();
+    const normalizada = normalizarEtiqueta(etiqueta);
     const indice = this._etiquetas.indexOf(normalizada);
     if (indice === -1) {
       return false;

@@ -1,3 +1,4 @@
+import { normalizarEtiqueta } from "./utils";
 import { Tarefa } from "./Tarefa";
 import {
   CampoOrdenacao,
@@ -92,12 +93,11 @@ export class GerenciadorTarefas {
   }
 
   public listarPorEtiqueta(etiqueta: Etiqueta): DadosTarefa[] {
-    const alvo = etiqueta.trim().toLowerCase();
-    if (!alvo) {
-      return [];
-    }
+  const etiquetaNormalizada = normalizarEtiqueta(etiqueta);
 
-    return this.listarTodas().filter((dados) => dados.etiquetas.includes(alvo));
+  return Array.from(this.tarefas.values())
+    .filter((tarefa) => tarefa.etiquetas.includes(etiquetaNormalizada))
+    .map((tarefa) => tarefa.toDados());
   }
 
   public calcularStatusPrazo(
