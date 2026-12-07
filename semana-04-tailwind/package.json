@@ -1,0 +1,17 @@
+{
+  "name": "semana-04-tailwind",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+  "dev": "npx tailwindcss -i ./src/input.css -o ./src/output.css --watch",
+  "build": "npx tailwindcss -i ./src/input.css -o ./src/output.css --minify"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}
