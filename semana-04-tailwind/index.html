@@ -17,90 +17,246 @@
 
     <a href="#conteudo" class="btn btn-primario btn-sm sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-[60]">Pular para o conteúdo</a>
 
-    <header class="sticky top-0 z-50 border-b border-borda bg-superficie/90 shadow-header backdrop-blur">
-        <div class="mx-auto grid max-w-conteudo grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-gutter py-3 md:grid-cols-[auto_minmax(0,1fr)_auto]">
-            <a href="#inicio" class="col-start-1 row-start-1 shrink-0 justify-self-start whitespace-nowrap font-display text-lg font-bold text-texto">
-                Vinícius<span class="text-primaria-600">.dev</span>
+    <header class="sticky top-0 z-50 border-b border-borda/80 bg-superficie/80 shadow-header backdrop-blur-md">
+        <div class="mx-auto flex max-w-conteudo flex-wrap items-center justify-between gap-3 px-gutter py-3">
+            <a href="#inicio" class="group order-1 flex shrink-0 items-center gap-2 whitespace-nowrap rounded-botao font-display text-lg font-bold text-texto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaria-500 focus-visible:ring-offset-2">
+                <span class="grid h-8 w-8 place-items-center rounded-botao bg-gradient-to-br from-primaria-500 to-primaria-700 font-mono text-sm text-white shadow-cartao transition-all duration-300 group-hover:rotate-6 group-hover:scale-105" aria-hidden="true">V</span>
+                <span>Vinícius<span class="text-primaria-600">.dev</span></span>
             </a>
 
-            <nav aria-label="Navegação principal" class="col-span-2 row-start-2 min-w-0 md:col-span-1 md:col-start-2 md:row-start-1 md:justify-self-end">
-                <ul class="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1 md:pb-0">
-                    <li><a href="#sobre" class="btn btn-fantasma btn-sm">Sobre</a></li>
-                    <li><a href="#habilidades" class="btn btn-fantasma btn-sm">Habilidades</a></li>
-                    <li><a href="#projetos" class="btn btn-fantasma btn-sm">Projetos</a></li>
-                    <li><a href="#contato" class="btn btn-fantasma btn-sm">Contato</a></li>
+            <nav aria-label="Navegação principal" class="order-3 w-full min-w-0 md:order-2 md:mx-auto md:w-auto">
+                <ul class="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1 md:mx-0 md:rounded-full md:border md:border-borda md:bg-fundo/70 md:p-1">
+                    <li><a href="#sobre" class="btn btn-fantasma btn-sm md:rounded-full">Sobre</a></li>
+                    <li><a href="#habilidades" class="btn btn-fantasma btn-sm md:rounded-full">Habilidades</a></li>
+                    <li><a href="#projetos" class="btn btn-fantasma btn-sm md:rounded-full">Projetos</a></li>
+                    <li><a href="#contato" class="btn btn-fantasma btn-sm md:rounded-full">Contato</a></li>
                 </ul>
             </nav>
 
-            <div id="acoes-header" class="col-start-2 row-start-1 flex items-center justify-end gap-2 md:col-start-3">
-                <a href="./design-system.html" class="btn btn-secundario btn-sm">Design System</a>
+            <div id="acoes-header" class="order-2 flex shrink-0 items-center gap-2 md:order-3">
+                <a href="./design-system.html" class="btn btn-secundario btn-sm">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><circle cx="17.5" cy="17.5" r="3.5"/></svg>
+                    Design System
+                </a>
             </div>
         </div>
     </header>
 
     <main id="conteudo">
 
-        <section id="inicio" class="scroll-mt-32 bg-gradient-to-b from-primaria-50 to-fundo md:scroll-mt-20" aria-labelledby="inicio-titulo">
-            <div class="mx-auto grid max-w-conteudo gap-cartao px-gutter py-secao-sm md:py-secao lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-secao">
+        <section id="inicio" class="relative isolate scroll-mt-32 overflow-hidden bg-gradient-to-b from-primaria-50 via-fundo to-fundo md:scroll-mt-20" aria-labelledby="inicio-titulo">
+            <div class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(theme(colors.primaria.300)_1px,transparent_1px)] bg-[size:1.5rem_1.5rem] opacity-60 [mask-image:radial-gradient(ellipse_80%_60%_at_50%_0%,black_40%,transparent_100%)]" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute -right-32 -top-32 -z-10 h-80 w-80 rounded-full bg-primaria-500/15 blur-3xl sm:h-[28rem] sm:w-[28rem]" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute -bottom-40 -left-32 -z-10 h-80 w-80 rounded-full bg-info-claro blur-3xl" aria-hidden="true"></div>
+
+            <div class="mx-auto grid max-w-conteudo gap-secao-sm px-gutter py-secao-sm md:py-secao lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-center lg:gap-secao">
 
                 <div class="flex min-w-0 flex-col gap-6">
                     <div class="flex flex-wrap gap-2">
-                        <span class="badge badge-primaria whitespace-normal">Engenharia de Controle e Automação · UNIFEI</span>
-                        <span class="badge badge-info">Trainee Desktop · Asimov Jr.</span>
-                    </div>
-
-                    <h1 id="inicio-titulo" class="flex flex-col gap-3 font-display text-4xl text-texto sm:text-display">
-                        <span>Olá, eu sou <span class="text-primaria-600">Vinícius</span></span>
-                        <span class="text-xl font-semibold leading-snug text-texto-suave sm:text-2xl">Software, sistemas embarcados e automação industrial.</span>
-                    </h1>
-
-                    <p class="max-w-prose text-texto-suave">
-                        Estudante de Engenharia de Controle e Automação apaixonado por tecnologia. Busco usar a programação,
-                        eletrônica digital e programação embarcada para construir soluções que otimizem processos complexos.
-                    </p>
-
-                    <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                        <a href="#projetos" class="btn btn-primario">Ver projetos</a>
-                        <a href="#contato" class="btn btn-secundario btn-pilula">Fale comigo</a>
-                    </div>
-                </div>
-
-                <aside class="card card-destaque min-w-0 gap-5" aria-labelledby="perfil-titulo">
-                    <div class="flex items-center justify-between gap-3">
-                        <h2 id="perfil-titulo" class="text-xl text-texto">Perfil atual</h2>
-                        <span class="badge badge-sucesso">
-                            <span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></span>
-                            Atual
+                        <span class="badge badge-primaria whitespace-normal bg-superficie/80 shadow-cartao backdrop-blur">
+                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
+                            Engenharia de Controle e Automação · UNIFEI
+                        </span>
+                        <span class="badge badge-info bg-superficie/80 shadow-cartao backdrop-blur">
+                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg>
+                            Trainee Desktop · Asimov Jr.
                         </span>
                     </div>
 
-                    <dl class="flex flex-col gap-4 text-sm">
-                        <div class="flex flex-col gap-0.5">
-                            <dt class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Graduação</dt>
-                            <dd class="font-semibold text-texto">Engenharia de Controle e Automação · UNIFEI</dd>
+                    <h1 id="inicio-titulo" class="flex flex-col gap-4 font-display text-4xl text-texto sm:text-display">
+                        <span>Olá, eu sou <span class="relative inline-block whitespace-nowrap"><span class="bg-gradient-to-r from-primaria-500 via-primaria-600 to-primaria-800 bg-clip-text text-transparent">Vinícius</span><svg class="absolute -bottom-2 left-0 h-3 w-full text-primaria-300" viewBox="0 0 200 12" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M3 9c40-6 90-8 194-3"/></svg></span></span>
+                        <span class="text-xl font-semibold leading-snug text-texto-suave sm:text-2xl">Software, sistemas embarcados e <span class="text-texto">automação industrial</span>.</span>
+                    </h1>
+
+                    <p class="max-w-prose text-texto-suave">
+                        Estudante de Engenharia de Controle e Automação apaixonado por tecnologia. Busco utilizar a programação,
+                        eletrônica digital e programação embarcada para construir soluções que otimizem processos complexos.
+                    </p>
+
+                    <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                        <a href="#projetos" class="group btn btn-primario shadow-cartao-hover">
+                            Ver projetos
+                            <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </a>
+                        <a href="#contato" class="btn btn-secundario btn-pilula bg-superficie/70 backdrop-blur">Fale comigo</a>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Encontre-me</span>
+                        <span class="h-px w-8 bg-borda-forte/40" aria-hidden="true"></span>
+                        <ul class="flex items-center gap-2">
+                            <li>
+                                <a href="https://github.com/viniciusreis81" target="_blank" rel="noopener" class="btn btn-fantasma h-10 w-10 rounded-full border-borda bg-superficie p-0 shadow-cartao transition-all duration-300 hover:-translate-y-1 hover:border-primaria-300 hover:shadow-lg" aria-label="GitHub (abre em nova aba)" title="GitHub">
+                                    <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 7.5v9M18 10.5c0 4-5 3.5-10.5 7"/></svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.linkedin.com/in/vinicius-reis-005717433/" target="_blank" rel="noopener" class="btn btn-fantasma h-10 w-10 rounded-full border-borda bg-superficie p-0 shadow-cartao transition-all duration-300 hover:-translate-y-1 hover:border-primaria-300 hover:shadow-lg" aria-label="LinkedIn (abre em nova aba)" title="LinkedIn">
+                                    <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3"/><path d="M7.5 10.5v6M7.5 7.5v.01M11.5 16.5v-6M11.5 13c0-1.5 1-2.5 2.5-2.5s2.5 1 2.5 2.5v3.5"/></svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="mailto:viniciuscic70@gmail.com" class="btn btn-fantasma h-10 w-10 rounded-full border-borda bg-superficie p-0 shadow-cartao transition-all duration-300 hover:-translate-y-1 hover:border-primaria-300 hover:shadow-lg" aria-label="Enviar e-mail" title="E-mail">
+                                    <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <ul class="grid gap-3 border-t border-borda pt-6 sm:grid-cols-3">
+                        <li class="group flex items-center gap-3 rounded-midia border border-borda bg-superficie/80 p-3 shadow-cartao backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-primaria-200 hover:shadow-lg sm:flex-col sm:items-start sm:p-4">
+                            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-botao bg-primaria-50 text-primaria-700 ring-1 ring-inset ring-primaria-200 transition-all duration-300 group-hover:bg-primaria-600 group-hover:text-white" aria-hidden="true">
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
+                            </span>
+                            <span class="flex min-w-0 flex-col">
+                                <strong class="font-display text-base leading-tight text-texto sm:text-sm">UNIFEI · 2026</strong>
+                                <span class="text-xs text-texto-suave">Controle e Automação</span>
+                            </span>
+                        </li>
+                        <li class="group flex items-center gap-3 rounded-midia border border-borda bg-superficie/80 p-3 shadow-cartao backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-primaria-200 hover:shadow-lg sm:flex-col sm:items-start sm:p-4">
+                            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-botao bg-info-claro text-info-forte ring-1 ring-inset ring-info/20 transition-all duration-300 group-hover:bg-info group-hover:text-white" aria-hidden="true">
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg>
+                            </span>
+                            <span class="flex min-w-0 flex-col">
+                                <strong class="font-display text-base leading-tight text-texto sm:text-sm">Asimov Jr. · Desktop</strong>
+                                <span class="text-xs text-texto-suave">Trainee em capacitação</span>
+                            </span>
+                        </li>
+                                                <li class="group flex items-center gap-3 rounded-midia border border-borda bg-superficie/80 p-3 shadow-cartao backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-primaria-200 hover:shadow-lg sm:flex-col sm:items-start sm:p-4">
+                            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-botao bg-alerta-claro text-alerta-forte ring-1 ring-inset ring-alerta/40 transition-all duration-300 group-hover:bg-alerta-forte group-hover:text-white" aria-hidden="true">
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/><path d="m12 12.5.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg>
+                            </span>
+                            <span class="flex min-w-0 flex-col">
+                                <strong class="font-display text-base leading-tight text-texto sm:text-sm">CAECA · Eventos</strong>
+                                <span class="text-xs text-texto-suave">Membro da Diretoria de Eventos</span>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <aside class="card card-destaque min-w-0 gap-6 shadow-cartao-hover transition-all duration-300 hover:shadow-lg" aria-labelledby="perfil-titulo">
+                    <div class="grid gap-6 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] md:items-start lg:grid-cols-1">
+                        <figure class="group relative mx-auto w-full max-w-sm md:max-w-none">
+                            <div class="absolute -inset-3 -z-10 rounded-[1.5rem] bg-primaria-500/15 blur-2xl transition-all duration-300 group-hover:bg-primaria-500/25" aria-hidden="true"></div>
+
+                            <div class="relative aspect-[4/5] overflow-hidden rounded-cartao border border-primaria-500/30 bg-gradient-to-br from-primaria-500 via-primaria-700 to-info shadow-cartao-hover ring-4 ring-superficie transition-all duration-300 group-hover:-translate-y-1 group-hover:scale-[1.02] group-hover:shadow-lg lg:aspect-square">
+                                <div class="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.18)_1px,transparent_1px)] bg-[size:1rem_1rem]" aria-hidden="true"></div>
+                                <div class="absolute inset-0 grid place-items-center" aria-hidden="true">
+                                    <span class="font-display text-6xl font-bold tracking-tight text-white/90">VR</span>
+                                </div>
+
+                                <img src="./assets/img/perfil.jpeg" alt="Foto de perfil de Vinícius Reis" width="960" height="1280" class="absolute inset-0 h-full w-full object-cover object-[50%_28%] text-transparent transition-transform duration-500 group-hover:scale-105" onerror="this.hidden = true">
+
+                                <div class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-texto/85 via-texto/30 to-transparent" aria-hidden="true"></div>
+
+                                <span class="badge badge-sucesso absolute left-3 top-3 bg-superficie/90 shadow-cartao backdrop-blur">
+                                    <span class="relative flex h-2 w-2" aria-hidden="true">
+                                        <span class="absolute -inset-1 rounded-full bg-sucesso/40 motion-safe:animate-pulse"></span>
+                                        <span class="relative h-2 w-2 rounded-full bg-sucesso"></span>
+                                    </span>
+                                    Ativo
+                                </span>
+
+                                <span class="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-superficie/90 text-primaria-700 shadow-cartao backdrop-blur" aria-hidden="true">
+                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+                                </span>
+
+                                <figcaption class="absolute inset-x-0 bottom-0 flex flex-col gap-0.5 p-4">
+                                    <span class="font-display text-lg font-bold leading-tight text-white">Vinícius Reis</span>
+                                    <span class="text-xs font-medium text-white/85">Controle e Automação · UNIFEI</span>
+                                </figcaption>
+                            </div>
+                        </figure>
+
+                        <div class="flex min-w-0 flex-col gap-5">
+                            <div class="flex items-center justify-between gap-3">
+                                <h2 id="perfil-titulo" class="text-xl text-texto">Perfil atual</h2>
+                                <span class="badge badge-neutro font-mono">2026</span>
+                            </div>
+
+                            <dl class="flex flex-col gap-4 text-sm">
+                                <div class="flex gap-3">
+                                    <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-botao bg-primaria-50 text-primaria-700" aria-hidden="true">
+                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
+                                    </span>
+                                    <div class="flex min-w-0 flex-col gap-0.5">
+                                        <dt class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Graduação</dt>
+                                        <dd class="font-semibold text-texto">Engenharia de Controle e Automação · UNIFEI</dd>
+                                    </div>
+                                </div>
+                                <div class="flex gap-3">
+                                    <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-botao bg-info-claro text-info-forte" aria-hidden="true">
+                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>
+                                    </span>
+                                    <div class="flex min-w-0 flex-col gap-0.5">
+                                        <dt class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Atuação</dt>
+                                        <dd class="text-texto">Trainee Desktop na <span class="font-semibold text-primaria-700">Asimov Jr.</span> e Diretoria de Eventos do CAECA</dd>
+                                    </div>
+                                </div>
+                                <div class="flex gap-3">
+                                    <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-botao bg-alerta-claro text-alerta-forte" aria-hidden="true">
+                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+                                    </span>
+                                    <div class="flex min-w-0 flex-col gap-0.5">
+                                        <dt class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Objetivo</dt>
+                                        <dd class="text-texto">Tecnologia para o setor de Óleo e Gás (offshore)</dd>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-2.5 border-t border-borda pt-4">
+                                    <dt class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Foco técnico</dt>
+                                    <dd>
+                                        <ul class="flex flex-wrap gap-2">
+                                            <li class="badge badge-primaria py-1.5 pl-1.5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-cartao">
+                                                <span class="grid h-5 w-5 place-items-center rounded-full bg-primaria-600 text-white" aria-hidden="true">
+                                                    <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M17 7.5a7 7 0 1 0 0 9"/></svg>
+                                                </span>
+                                                C
+                                            </li>
+                                            <li class="badge badge-primaria py-1.5 pl-1.5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-cartao">
+                                                <span class="grid h-5 w-5 place-items-center rounded-full bg-primaria-600 text-white" aria-hidden="true">
+                                                    <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7l5 5-5 5M13 18h7"/></svg>
+                                                </span>
+                                                Python
+                                            </li>
+                                            <li class="badge badge-primaria py-1.5 pl-1.5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-cartao">
+                                                <span class="grid h-5 w-5 place-items-center rounded-full bg-primaria-600 text-white" aria-hidden="true">
+                                                    <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 13a10 10 0 0 1 13 0M9 16.5a5 5 0 0 1 6 0M12 20h.01"/></svg>
+                                                </span>
+                                                ESP32
+                                            </li>
+                                            <li class="badge badge-info py-1.5 pl-1.5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-cartao">
+                                                <span class="grid h-5 w-5 place-items-center rounded-full bg-info text-white" aria-hidden="true">
+                                                    <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h5a7 7 0 0 1 0 14H7z"/><path d="M2 9h5M2 15h5M19 12h3"/></svg>
+                                                </span>
+                                                Quartus / FPGA
+                                            </li>
+                                            <li class="badge badge-sucesso py-1.5 pl-1.5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-cartao">
+                                                <span class="grid h-5 w-5 place-items-center rounded-full bg-sucesso text-white" aria-hidden="true">
+                                                    <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4c-2 0-3 1-3 3v2c0 1.5-.8 2.5-2 3 1.2.5 2 1.5 2 3v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1.5.8 2.5 2 3-1.2.5-2 1.5-2 3v2c0 2-1 3-3 3"/></svg>
+                                                </span>
+                                                TypeScript
+                                            </li>
+                                            <li class="badge badge-sucesso py-1.5 pl-1.5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-cartao">
+                                                <span class="grid h-5 w-5 place-items-center rounded-full bg-sucesso text-white" aria-hidden="true">
+                                                    <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+                                                </span>
+                                                HTML &amp; Tailwind
+                                            </li>
+                                        </ul>
+                                    </dd>
+                                </div>
+                            </dl>
                         </div>
-                        <div class="flex flex-col gap-0.5">
-                            <dt class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Atuação</dt>
-                            <dd class="text-texto">Trainee Desktop na <span class="font-semibold text-primaria-700">Asimov Jr.</span> e diretoria de Eventos do CAECA</dd>
-                        </div>
-                        <div class="flex flex-col gap-0.5">
-                            <dt class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Objetivo</dt>
-                            <dd class="text-texto">Tecnologia para o setor de Óleo e Gás (offshore)</dd>
-                        </div>
-                        <div class="flex flex-col gap-2">
-                            <dt class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Foco técnico</dt>
-                            <dd class="flex flex-wrap gap-2">
-                                <span class="badge badge-primaria">C</span>
-                                <span class="badge badge-primaria">Python</span>
-                                <span class="badge badge-primaria">ESP32</span>
-                                <span class="badge badge-info">Quartus / FPGA</span>
-                                <span class="badge badge-sucesso">TypeScript</span>
-                                <span class="badge badge-sucesso">HTML e Tailwind</span>
-                            </dd>
-                        </div>
-                    </dl>
+                    </div>
                 </aside>
 
+            </div>
+
+            <div class="hidden justify-center pb-cartao lg:flex">
+                <a href="#sobre" class="btn btn-fantasma btn-sm rounded-full text-texto-suave">
+                    Role para conhecer mais
+                    <svg class="h-4 w-4 motion-safe:animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+                </a>
             </div>
         </section>
 
