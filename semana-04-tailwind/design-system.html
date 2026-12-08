@@ -29,6 +29,7 @@
                     <li><a href="#tipografia" class="btn btn-fantasma btn-sm">Tipografia</a></li>
                     <li><a href="#espacamentos" class="btn btn-fantasma btn-sm">Espaçamentos</a></li>
                     <li><a href="#componentes" class="btn btn-fantasma btn-sm">Componentes</a></li>
+                    <li><a href="#playground" class="btn btn-fantasma btn-sm">Playground</a></li>
                 </ul>
             </nav>
         </div>
@@ -448,6 +449,125 @@
                     </div>
                 </article>
 
+            </div>
+        </section>
+
+        <section id="playground" class="mx-auto max-w-conteudo scroll-mt-32 px-gutter py-secao-sm sm:scroll-mt-20 md:py-secao" aria-labelledby="playground-titulo">
+            <header class="mb-cartao flex flex-col gap-2">
+                <span class="badge badge-primaria self-start">Visão única</span>
+                <h2 id="playground-titulo" class="text-2xl text-primaria-600 md:text-secao">Playground do Portfólio</h2>
+                <p class="max-w-prose text-texto-suave">Monte um card de projeto ao vivo com os componentes do design system e copie o HTML pronto para o portfólio.</p>
+            </header>
+
+            <div class="grid grid-cols-1 gap-cartao lg:grid-cols-2 lg:items-start">
+                <form id="pg-form" class="card min-w-0 gap-6" novalidate>
+                    <div>
+                        <label for="pg-projeto" class="rotulo">Projeto base</label>
+                        <select id="pg-projeto" name="projeto" class="input">
+                            <option value="antifurto" selected>Sistema Antifurto (ESP32)</option>
+                            <option value="seguidor">Robô Seguidor de Linha (Quartus)</option>
+                            <option value="automacao">Automação e Controle (novo)</option>
+                            <option value="portfolio">Portfólio v2 com Tailwind</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <div class="mb-1.5 flex items-baseline justify-between gap-3">
+                            <label for="pg-titulo" class="rotulo mb-0">Título</label>
+                            <span class="font-mono text-xs text-texto-suave" data-contador="pg-titulo" aria-hidden="true"></span>
+                        </div>
+                        <input id="pg-titulo" name="titulo" type="text" class="input" maxlength="60" autocomplete="off">
+                    </div>
+
+                    <div>
+                        <div class="mb-1.5 flex items-baseline justify-between gap-3">
+                            <label for="pg-descricao" class="rotulo mb-0">Descrição curta</label>
+                            <span class="font-mono text-xs text-texto-suave" data-contador="pg-descricao" aria-hidden="true"></span>
+                        </div>
+                        <textarea id="pg-descricao" name="descricao" rows="3" class="input resize-y" maxlength="140"></textarea>
+                    </div>
+
+                    <fieldset>
+                        <legend class="rotulo">Área</legend>
+                        <div class="flex flex-wrap gap-2">
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="area" value="embarcados" class="peer sr-only" checked>
+                                <span class="badge badge-primaria opacity-70 transition duration-300 hover:opacity-100 peer-checked:opacity-100 peer-checked:ring-2 peer-checked:ring-primaria-600 peer-checked:ring-offset-2 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-primaria-600">ESP32 / Embarcados</span>
+                            </label>
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="area" value="quartus" class="peer sr-only">
+                                <span class="badge badge-info opacity-70 transition duration-300 hover:opacity-100 peer-checked:opacity-100 peer-checked:ring-2 peer-checked:ring-info peer-checked:ring-offset-2 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-primaria-600">Quartus / Lógica</span>
+                            </label>
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="area" value="automacao" class="peer sr-only">
+                                <span class="badge badge-alerta opacity-70 transition duration-300 hover:opacity-100 peer-checked:opacity-100 peer-checked:ring-2 peer-checked:ring-alerta-forte peer-checked:ring-offset-2 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-primaria-600">Automação / Controle</span>
+                            </label>
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="area" value="web" class="peer sr-only">
+                                <span class="badge badge-sucesso opacity-70 transition duration-300 hover:opacity-100 peer-checked:opacity-100 peer-checked:ring-2 peer-checked:ring-sucesso peer-checked:ring-offset-2 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-primaria-600">Web / Frontend</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div class="grid gap-6 sm:grid-cols-2">
+                        <fieldset>
+                            <legend class="rotulo">Estilo do card</legend>
+                            <div class="flex flex-wrap gap-2">
+                                <label class="relative cursor-pointer">
+                                    <input type="radio" name="estiloCard" value="padrao" class="peer sr-only" checked>
+                                    <span class="btn btn-fantasma btn-sm border-borda-forte/40 peer-checked:border-primaria-600 peer-checked:bg-primaria-50 peer-checked:text-primaria-700 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primaria-600">Padrão</span>
+                                </label>
+                                <label class="relative cursor-pointer">
+                                    <input type="radio" name="estiloCard" value="destaque" class="peer sr-only">
+                                    <span class="btn btn-fantasma btn-sm border-borda-forte/40 peer-checked:border-primaria-600 peer-checked:bg-primaria-50 peer-checked:text-primaria-700 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primaria-600">Destaque lateral</span>
+                                </label>
+                            </div>
+                        </fieldset>
+
+                        <div>
+                            <label for="pg-texto-botao" class="rotulo">Texto do botão</label>
+                            <input id="pg-texto-botao" name="textoBotao" type="text" class="input" maxlength="24" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <fieldset>
+                        <legend class="rotulo">Estilo do botão</legend>
+                        <div class="flex flex-wrap gap-3">
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="estiloBotao" value="primario" class="peer sr-only" checked>
+                                <span class="btn btn-primario btn-sm peer-checked:ring-2 peer-checked:ring-primaria-600 peer-checked:ring-offset-2 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-primaria-600">Primário</span>
+                            </label>
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="estiloBotao" value="secundario" class="peer sr-only">
+                                <span class="btn btn-secundario btn-sm peer-checked:ring-2 peer-checked:ring-primaria-600 peer-checked:ring-offset-2 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-primaria-600">Secundário</span>
+                            </label>
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="estiloBotao" value="fantasma" class="peer sr-only">
+                                <span class="btn btn-fantasma btn-sm peer-checked:ring-2 peer-checked:ring-primaria-600 peer-checked:ring-offset-2 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-primaria-600">Fantasma</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <button type="button" id="pg-restaurar" class="btn btn-fantasma btn-sm self-start">Restaurar projeto base</button>
+                </form>
+
+                <div class="flex min-w-0 flex-col gap-grade lg:sticky lg:top-24">
+                    <div class="flex flex-col gap-3">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Prévia ao vivo</p>
+                        <div class="grid min-h-[18rem] place-items-center rounded-cartao border-2 border-dashed border-borda-forte/30 bg-midia/50 p-5 sm:p-cartao">
+                            <div id="pg-previa" class="w-full max-w-sm" aria-live="polite"></div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center justify-between gap-3">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-texto-suave">HTML gerado</p>
+                            <button type="button" id="pg-copiar" class="btn btn-secundario btn-sm min-w-[7.5rem]">Copiar HTML</button>
+                        </div>
+                        <pre><code id="pg-codigo"></code></pre>
+                        <p id="pg-status" class="sr-only" role="status" aria-live="polite"></p>
+                    </div>
+                </div>
             </div>
         </section>
 
