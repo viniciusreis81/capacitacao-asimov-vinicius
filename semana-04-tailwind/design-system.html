@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
+    <script>try{const t=localStorage.getItem("tema-portfolio");if(t==="escuro"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}</script>
     <link rel="stylesheet" href="./src/output.css">
     <script src="./src/js/main.js" defer></script>
 </head>
@@ -17,10 +18,10 @@
 
     <a href="#conteudo" class="btn btn-primario btn-sm sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-[60]">Pular para o conteúdo</a>
 
-    <header class="sticky top-0 z-50 border-b border-borda bg-superficie/90 shadow-header backdrop-blur">
+    <header class="sticky top-0 z-50 border-b border-borda bg-superficie/90 shadow-header backdrop-blur dark:border-borda-escuro dark:bg-superficie-escuro/90">
         <div class="mx-auto flex max-w-conteudo flex-col gap-3 px-gutter py-3 sm:flex-row sm:items-center sm:justify-between">
-            <a href="./index.html" class="font-display text-lg font-bold text-texto">
-                Vinícius<span class="text-primaria-600">.ds</span>
+            <a href="./index.html" class="font-display text-lg font-bold text-texto dark:text-texto-escuro">
+                Vinícius<span class="text-primaria-600 dark:text-primaria-400">.ds</span>
             </a>
 
             <nav aria-label="Seções do design system" class="flex items-center gap-2">
@@ -31,6 +32,10 @@
                     <li><a href="#componentes" class="btn btn-fantasma btn-sm">Componentes</a></li>
                     <li><a href="#playground" class="btn btn-fantasma btn-sm">Playground</a></li>
                 </ul>
+                <button id="btn-tema" type="button" class="btn btn-fantasma btn-sm h-9 w-9 shrink-0 rounded-full border-borda p-0 dark:border-borda-escuro" aria-label="Ativar modo escuro" title="Ativar modo escuro">
+                    <svg class="h-[18px] w-[18px] dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                    <svg class="hidden h-[18px] w-[18px] dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                </button>
             </nav>
         </div>
     </header>
@@ -45,11 +50,11 @@
                     <span class="badge badge-info">Semana 4</span>
                 </div>
 
-                <h1 class="text-4xl text-texto sm:text-display">
-                    Design System do <span class="text-primaria-600">Portfólio v2</span>
+                <h1 class="text-4xl text-texto sm:text-display dark:text-texto-escuro">
+                    Design System do <span class="text-primaria-600 dark:text-primaria-400">Portfólio v2</span>
                 </h1>
 
-                <p class="max-w-prose text-texto-suave">
+                <p class="max-w-prose text-texto-suave dark:text-texto-suave-escuro">
                     Tokens e componentes extraídos da identidade visual do meu portfólio da Semana 2.
                     A mesma base será reaproveitada no Gerenciador de Tarefas em Angular.
                 </p>
@@ -61,22 +66,22 @@
             </div>
 
             <aside class="card card-destaque gap-4" aria-labelledby="principios-titulo">
-                <h2 id="principios-titulo" class="text-xl text-texto">Princípios</h2>
-                <ul class="flex flex-col gap-3 text-sm text-texto-suave">
-                    <li><strong class="text-texto">Consistência:</strong> cores, raios e sombras vêm só do <code>tailwind.config.js</code>.</li>
-                    <li><strong class="text-texto">Acessibilidade:</strong> foco visível em tudo que é interativo e textos com contraste AA.</li>
-                    <li><strong class="text-texto">Reuso:</strong> 4 componentes com classe base + modificadores, prontos para o Angular.</li>
+                <h2 id="principios-titulo" class="text-xl text-texto dark:text-texto-escuro">Princípios</h2>
+                <ul class="flex flex-col gap-3 text-sm text-texto-suave dark:text-texto-suave-escuro">
+                    <li><strong class="text-texto dark:text-texto-escuro">Consistência:</strong> cores, raios e sombras vêm só do <code>tailwind.config.js</code>.</li>
+                    <li><strong class="text-texto dark:text-texto-escuro">Acessibilidade:</strong> foco visível em tudo que é interativo e textos com contraste AA.</li>
+                    <li><strong class="text-texto dark:text-texto-escuro">Reuso:</strong> 4 componentes com classe base + modificadores, prontos para o Angular.</li>
                 </ul>
             </aside>
         </section>
 
         <section id="cores" class="mx-auto max-w-conteudo scroll-mt-32 px-gutter py-secao-sm sm:scroll-mt-20 md:py-secao" aria-labelledby="cores-titulo">
             <header class="mb-cartao flex flex-col gap-2">
-                <h2 id="cores-titulo" class="text-2xl text-primaria-600 md:text-secao">Cores</h2>
-                <p class="max-w-prose text-texto-suave">A cor da marca é o <code>#2A9D8F</code> (primaria-500). Para texto e botões sobre fundo claro, use 600 ou mais escuro.</p>
+                <h2 id="cores-titulo" class="text-2xl text-primaria-600 md:text-secao dark:text-primaria-400">Cores</h2>
+                <p class="max-w-prose text-texto-suave dark:text-texto-suave-escuro">A cor da marca é o <code>#2A9D8F</code> (primaria-500). Para texto e botões sobre fundo claro, use 600 ou mais escuro.</p>
             </header>
 
-            <h3 class="mb-4 text-lg text-texto">Primária</h3>
+            <h3 class="mb-4 text-lg text-texto dark:text-texto-escuro">Primária</h3>
             <ul class="mb-secao-sm grid grid-cols-2 gap-3 sm:grid-cols-5 lg:grid-cols-10">
                 <li class="flex flex-col gap-2"><span class="h-16 rounded-midia border border-borda bg-primaria-50"></span><span class="text-xs font-semibold">50</span><code class="self-start">#EEF7F6</code></li>
                 <li class="flex flex-col gap-2"><span class="h-16 rounded-midia bg-primaria-100"></span><span class="text-xs font-semibold">100</span><code class="self-start">#D9EDEB</code></li>
@@ -90,100 +95,100 @@
                 <li class="flex flex-col gap-2"><span class="h-16 rounded-midia bg-primaria-900"></span><span class="text-xs font-semibold">900</span><code class="self-start">#0E3531</code></li>
             </ul>
 
-            <h3 class="mb-1 text-lg text-texto">Superfícies e texto</h3>
-            <p class="mb-4 text-sm text-texto-suave">Cada token tem par claro / escuro (<code>-escuro</code>), já pronto para o modo escuro.</p>
+            <h3 class="mb-1 text-lg text-texto dark:text-texto-escuro">Superfícies e texto</h3>
+            <p class="mb-4 text-sm text-texto-suave dark:text-texto-suave-escuro">Cada token tem par claro / escuro (<code>-escuro</code>), já pronto para o modo escuro.</p>
             <ul class="mb-secao-sm grid gap-grade sm:grid-cols-2 lg:grid-cols-3">
                 <li class="card gap-3 p-5">
-                    <div class="flex h-14 overflow-hidden rounded-midia border border-borda"><span class="flex-1 bg-fundo"></span><span class="flex-1 bg-fundo-escuro"></span></div>
+                    <div class="flex h-14 overflow-hidden rounded-midia border border-borda dark:border-borda-escuro"><span class="flex-1 bg-fundo"></span><span class="flex-1 bg-fundo-escuro"></span></div>
                     <p class="font-semibold">fundo</p>
-                    <p class="text-xs text-texto-suave"><code>#F8F9FA</code> / <code>#121212</code></p>
+                    <p class="text-xs text-texto-suave dark:text-texto-suave-escuro"><code>#F8F9FA</code> / <code>#121212</code></p>
                 </li>
                 <li class="card gap-3 p-5">
-                    <div class="flex h-14 overflow-hidden rounded-midia border border-borda"><span class="flex-1 bg-superficie"></span><span class="flex-1 bg-superficie-escuro"></span></div>
+                    <div class="flex h-14 overflow-hidden rounded-midia border border-borda dark:border-borda-escuro"><span class="flex-1 bg-superficie"></span><span class="flex-1 bg-superficie-escuro"></span></div>
                     <p class="font-semibold">superficie</p>
-                    <p class="text-xs text-texto-suave"><code>#FFFFFF</code> / <code>#1E1E1E</code></p>
+                    <p class="text-xs text-texto-suave dark:text-texto-suave-escuro"><code>#FFFFFF</code> / <code>#1E1E1E</code></p>
                 </li>
                 <li class="card gap-3 p-5">
-                    <div class="flex h-14 overflow-hidden rounded-midia border border-borda"><span class="flex-1 bg-midia"></span><span class="flex-1 bg-midia-escuro"></span></div>
+                    <div class="flex h-14 overflow-hidden rounded-midia border border-borda dark:border-borda-escuro"><span class="flex-1 bg-midia"></span><span class="flex-1 bg-midia-escuro"></span></div>
                     <p class="font-semibold">midia</p>
-                    <p class="text-xs text-texto-suave"><code>#E9ECEF</code> / <code>#2A2A2A</code></p>
+                    <p class="text-xs text-texto-suave dark:text-texto-suave-escuro"><code>#E9ECEF</code> / <code>#2A2A2A</code></p>
                 </li>
                 <li class="card gap-3 p-5">
-                    <div class="flex h-14 overflow-hidden rounded-midia border border-borda"><span class="flex-1 bg-texto"></span><span class="flex-1 bg-texto-escuro"></span></div>
+                    <div class="flex h-14 overflow-hidden rounded-midia border border-borda dark:border-borda-escuro"><span class="flex-1 bg-texto"></span><span class="flex-1 bg-texto-escuro"></span></div>
                     <p class="font-semibold">texto</p>
-                    <p class="text-xs text-texto-suave"><code>#2C3E50</code> / <code>#E0E0E0</code></p>
+                    <p class="text-xs text-texto-suave dark:text-texto-suave-escuro"><code>#2C3E50</code> / <code>#E0E0E0</code></p>
                 </li>
                 <li class="card gap-3 p-5">
-                    <div class="flex h-14 overflow-hidden rounded-midia border border-borda"><span class="flex-1 bg-texto-suave"></span><span class="flex-1 bg-texto-suave-escuro"></span></div>
+                    <div class="flex h-14 overflow-hidden rounded-midia border border-borda dark:border-borda-escuro"><span class="flex-1 bg-texto-suave"></span><span class="flex-1 bg-texto-suave-escuro"></span></div>
                     <p class="font-semibold">texto-suave</p>
-                    <p class="text-xs text-texto-suave"><code>#5D6D7E</code> / <code>#A0A0A0</code></p>
+                    <p class="text-xs text-texto-suave dark:text-texto-suave-escuro"><code>#5D6D7E</code> / <code>#A0A0A0</code></p>
                 </li>
                 <li class="card gap-3 p-5">
-                    <div class="flex h-14 overflow-hidden rounded-midia border border-borda"><span class="flex-1 bg-borda"></span><span class="flex-1 bg-borda-escuro"></span><span class="flex-1 bg-borda-forte"></span><span class="flex-1 bg-borda-forte-escuro"></span></div>
+                    <div class="flex h-14 overflow-hidden rounded-midia border border-borda dark:border-borda-escuro"><span class="flex-1 bg-borda"></span><span class="flex-1 bg-borda-escuro"></span><span class="flex-1 bg-borda-forte"></span><span class="flex-1 bg-borda-forte-escuro"></span></div>
                     <p class="font-semibold">borda · borda-forte</p>
-                    <p class="text-xs text-texto-suave"><code>#E9ECEF</code> / <code>#333333</code> · <code>#7B8794</code> / <code>#757575</code></p>
+                    <p class="text-xs text-texto-suave dark:text-texto-suave-escuro"><code>#E9ECEF</code> / <code>#333333</code> · <code>#7B8794</code> / <code>#757575</code></p>
                 </li>
             </ul>
 
-            <h3 class="mb-1 text-lg text-texto">Status</h3>
-            <p class="mb-4 text-sm text-texto-suave">Da mesma família Coolors do <code>#2A9D8F</code>. <code>claro</code> = fundo, <code>forte</code> = texto.</p>
+            <h3 class="mb-1 text-lg text-texto dark:text-texto-escuro">Status</h3>
+            <p class="mb-4 text-sm text-texto-suave dark:text-texto-suave-escuro">Da mesma família Coolors do <code>#2A9D8F</code>. <code>claro</code> = fundo, <code>forte</code> = texto.</p>
             <ul class="grid gap-grade sm:grid-cols-2 lg:grid-cols-4">
                 <li class="card gap-3 p-5">
                     <div class="flex h-14 overflow-hidden rounded-midia"><span class="flex-1 bg-sucesso-claro"></span><span class="flex-1 bg-sucesso"></span><span class="flex-1 bg-sucesso-forte"></span></div>
                     <p class="font-semibold">sucesso</p>
-                    <p class="text-xs text-texto-suave">Concluída</p>
+                    <p class="text-xs text-texto-suave dark:text-texto-suave-escuro">Concluída</p>
                 </li>
                 <li class="card gap-3 p-5">
                     <div class="flex h-14 overflow-hidden rounded-midia"><span class="flex-1 bg-alerta-claro"></span><span class="flex-1 bg-alerta"></span><span class="flex-1 bg-alerta-forte"></span></div>
                     <p class="font-semibold">alerta</p>
-                    <p class="text-xs text-texto-suave">Em andamento · prioridade média</p>
+                    <p class="text-xs text-texto-suave dark:text-texto-suave-escuro">Em andamento · prioridade média</p>
                 </li>
                 <li class="card gap-3 p-5">
                     <div class="flex h-14 overflow-hidden rounded-midia"><span class="flex-1 bg-erro-claro"></span><span class="flex-1 bg-erro"></span><span class="flex-1 bg-erro-forte"></span></div>
                     <p class="font-semibold">erro</p>
-                    <p class="text-xs text-texto-suave">Atrasada · prioridade alta · excluir</p>
+                    <p class="text-xs text-texto-suave dark:text-texto-suave-escuro">Atrasada · prioridade alta · excluir</p>
                 </li>
                 <li class="card gap-3 p-5">
                     <div class="flex h-14 overflow-hidden rounded-midia"><span class="flex-1 bg-info-claro"></span><span class="flex-1 bg-info"></span></div>
                     <p class="font-semibold">info</p>
-                    <p class="text-xs text-texto-suave">Informação · prioridade baixa</p>
+                    <p class="text-xs text-texto-suave dark:text-texto-suave-escuro">Informação · prioridade baixa</p>
                 </li>
             </ul>
         </section>
 
         <section id="tipografia" class="mx-auto max-w-conteudo scroll-mt-32 px-gutter py-secao-sm sm:scroll-mt-20 md:py-secao" aria-labelledby="tipografia-titulo">
             <header class="mb-cartao flex flex-col gap-2">
-                <h2 id="tipografia-titulo" class="text-2xl text-primaria-600 md:text-secao">Tipografia</h2>
-                <p class="max-w-prose text-texto-suave">Inter substitui a Segoe UI no corpo (que continua como fallback). Space Grotesk dá o tom técnico aos títulos.</p>
+                <h2 id="tipografia-titulo" class="text-2xl text-primaria-600 md:text-secao dark:text-primaria-400">Tipografia</h2>
+                <p class="max-w-prose text-texto-suave dark:text-texto-suave-escuro">Inter substitui a Segoe UI no corpo (que continua como fallback). Space Grotesk dá o tom técnico aos títulos.</p>
             </header>
 
             <div class="mb-secao-sm grid gap-grade md:grid-cols-3">
                 <article class="card gap-2">
-                    <p class="font-display text-5xl font-bold text-primaria-600">Aa</p>
+                    <p class="font-display text-5xl font-bold text-primaria-600 dark:text-primaria-400">Aa</p>
                     <h3 class="text-lg">Space Grotesk</h3>
-                    <p class="text-sm text-texto-suave"><code>font-display</code> · títulos (h1 a h4) · 500 a 700</p>
+                    <p class="text-sm text-texto-suave dark:text-texto-suave-escuro"><code>font-display</code> · títulos (h1 a h4) · 500 a 700</p>
                 </article>
                 <article class="card gap-2">
-                    <p class="font-sans text-5xl font-semibold text-primaria-600">Aa</p>
+                    <p class="font-sans text-5xl font-semibold text-primaria-600 dark:text-primaria-400">Aa</p>
                     <h3 class="text-lg">Inter</h3>
-                    <p class="text-sm text-texto-suave"><code>font-sans</code> · corpo e interface · 400 a 700</p>
+                    <p class="text-sm text-texto-suave dark:text-texto-suave-escuro"><code>font-sans</code> · corpo e interface · 400 a 700</p>
                 </article>
                 <article class="card gap-2">
-                    <p class="font-mono text-5xl text-primaria-600">Aa</p>
+                    <p class="font-mono text-5xl text-primaria-600 dark:text-primaria-400">Aa</p>
                     <h3 class="text-lg">JetBrains Mono</h3>
-                    <p class="text-sm text-texto-suave"><code>font-mono</code> · tokens e código · 400 a 500</p>
+                    <p class="text-sm text-texto-suave dark:text-texto-suave-escuro"><code>font-mono</code> · tokens e código · 400 a 500</p>
                 </article>
             </div>
 
-            <h3 class="mb-4 text-lg text-texto">Escala</h3>
-            <ul class="card divide-y divide-borda p-0">
+            <h3 class="mb-4 text-lg text-texto dark:text-texto-escuro">Escala</h3>
+            <ul class="card divide-y divide-borda p-0 dark:divide-borda-escuro">
                 <li class="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:gap-6">
                     <code class="shrink-0 self-start sm:w-44">text-display · 2.75rem</code>
                     <p class="font-display text-3xl font-bold sm:text-display">Tecnologia offshore</p>
                 </li>
                 <li class="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:gap-6">
                     <code class="shrink-0 self-start sm:w-44">text-secao · 2rem</code>
-                    <p class="font-display text-2xl font-bold text-primaria-600 md:text-secao">Projetos em Destaque</p>
+                    <p class="font-display text-2xl font-bold text-primaria-600 md:text-secao dark:text-primaria-400">Projetos em Destaque</p>
                 </li>
                 <li class="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:gap-6">
                     <code class="shrink-0 self-start sm:w-44">text-xl · 1.25rem</code>
@@ -195,50 +200,50 @@
                 </li>
                 <li class="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:gap-6">
                     <code class="shrink-0 self-start sm:w-44">text-sm · 0.875rem</code>
-                    <p class="text-sm text-texto-suave">Texto de apoio, legendas e mensagens de ajuda.</p>
+                    <p class="text-sm text-texto-suave dark:text-texto-suave-escuro">Texto de apoio, legendas e mensagens de ajuda.</p>
                 </li>
                 <li class="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:gap-6">
                     <code class="shrink-0 self-start sm:w-44">text-xs · 0.75rem</code>
-                    <p class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Badges e rótulos</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-texto-suave dark:text-texto-suave-escuro">Badges e rótulos</p>
                 </li>
             </ul>
         </section>
 
         <section id="espacamentos" class="mx-auto max-w-conteudo scroll-mt-32 px-gutter py-secao-sm sm:scroll-mt-20 md:py-secao" aria-labelledby="espacamentos-titulo">
             <header class="mb-cartao flex flex-col gap-2">
-                <h2 id="espacamentos-titulo" class="text-2xl text-primaria-600 md:text-secao">Espaçamentos, raios e sombras</h2>
-                <p class="max-w-prose text-texto-suave">Os valores repetidos no CSS da Semana 2 viraram tokens com nome, usados em <code>p-</code>, <code>m-</code>, <code>gap-</code> e <code>w-</code>.</p>
+                <h2 id="espacamentos-titulo" class="text-2xl text-primaria-600 md:text-secao dark:text-primaria-400">Espaçamentos, raios e sombras</h2>
+                <p class="max-w-prose text-texto-suave dark:text-texto-suave-escuro">Os valores repetidos no CSS da Semana 2 viraram tokens com nome, usados em <code>p-</code>, <code>m-</code>, <code>gap-</code> e <code>w-</code>.</p>
             </header>
 
             <div class="grid gap-grade lg:grid-cols-2">
                 <article class="card gap-4">
                     <h3 class="text-lg">Espaçamentos</h3>
                     <ul class="flex flex-col gap-4">
-                        <li class="flex items-center gap-4"><span class="h-4 w-grade shrink-0 rounded bg-primaria-500"></span><code>grade · 1.5rem</code><span class="text-sm text-texto-suave">gap de cards</span></li>
-                        <li class="flex items-center gap-4"><span class="h-4 w-cartao shrink-0 rounded bg-primaria-500"></span><code>cartao · 2rem</code><span class="text-sm text-texto-suave">padding de card</span></li>
-                        <li class="flex items-center gap-4"><span class="h-4 w-secao-sm shrink-0 rounded bg-primaria-500"></span><code>secao-sm · 3rem</code><span class="text-sm text-texto-suave">seção (mobile)</span></li>
-                        <li class="flex items-center gap-4"><span class="h-4 w-secao shrink-0 rounded bg-primaria-500"></span><code>secao · 4rem</code><span class="text-sm text-texto-suave">seção (desktop)</span></li>
-                        <li class="flex items-center gap-4"><span class="h-4 w-16 shrink-0 rounded bg-primaria-200"></span><code>gutter · 5%</code><span class="text-sm text-texto-suave">laterais da seção</span></li>
+                        <li class="flex items-center gap-4"><span class="h-4 w-grade shrink-0 rounded bg-primaria-500"></span><code>grade · 1.5rem</code><span class="text-sm text-texto-suave dark:text-texto-suave-escuro">gap de cards</span></li>
+                        <li class="flex items-center gap-4"><span class="h-4 w-cartao shrink-0 rounded bg-primaria-500"></span><code>cartao · 2rem</code><span class="text-sm text-texto-suave dark:text-texto-suave-escuro">padding de card</span></li>
+                        <li class="flex items-center gap-4"><span class="h-4 w-secao-sm shrink-0 rounded bg-primaria-500"></span><code>secao-sm · 3rem</code><span class="text-sm text-texto-suave dark:text-texto-suave-escuro">seção (mobile)</span></li>
+                        <li class="flex items-center gap-4"><span class="h-4 w-secao shrink-0 rounded bg-primaria-500"></span><code>secao · 4rem</code><span class="text-sm text-texto-suave dark:text-texto-suave-escuro">seção (desktop)</span></li>
+                        <li class="flex items-center gap-4"><span class="h-4 w-16 shrink-0 rounded bg-primaria-200"></span><code>gutter · 5%</code><span class="text-sm text-texto-suave dark:text-texto-suave-escuro">laterais da seção</span></li>
                     </ul>
-                    <p class="text-sm text-texto-suave">Larguras: <code>max-w-conteudo</code> (1200px) e <code>max-w-leitura</code> (1000px).</p>
+                    <p class="text-sm text-texto-suave dark:text-texto-suave-escuro">Larguras: <code>max-w-conteudo</code> (1200px) e <code>max-w-leitura</code> (1000px).</p>
                 </article>
 
                 <div class="grid gap-grade sm:grid-cols-2 lg:grid-cols-1">
                     <article class="card gap-4">
                         <h3 class="text-lg">Raios</h3>
                         <ul class="flex flex-wrap gap-4 text-center">
-                            <li class="flex flex-col items-center gap-2"><span class="h-14 w-14 rounded-botao bg-primaria-100 ring-1 ring-inset ring-primaria-300"></span><code>botao</code></li>
-                            <li class="flex flex-col items-center gap-2"><span class="h-14 w-14 rounded-midia bg-primaria-100 ring-1 ring-inset ring-primaria-300"></span><code>midia</code></li>
-                            <li class="flex flex-col items-center gap-2"><span class="h-14 w-14 rounded-cartao bg-primaria-100 ring-1 ring-inset ring-primaria-300"></span><code>cartao</code></li>
-                            <li class="flex flex-col items-center gap-2"><span class="h-14 w-14 rounded-full bg-primaria-100 ring-1 ring-inset ring-primaria-300"></span><code>full</code></li>
+                            <li class="flex flex-col items-center gap-2"><span class="h-14 w-14 rounded-botao bg-primaria-100 ring-1 ring-inset ring-primaria-300 dark:bg-primaria-500/20"></span><code>botao</code></li>
+                            <li class="flex flex-col items-center gap-2"><span class="h-14 w-14 rounded-midia bg-primaria-100 ring-1 ring-inset ring-primaria-300 dark:bg-primaria-500/20"></span><code>midia</code></li>
+                            <li class="flex flex-col items-center gap-2"><span class="h-14 w-14 rounded-cartao bg-primaria-100 ring-1 ring-inset ring-primaria-300 dark:bg-primaria-500/20"></span><code>cartao</code></li>
+                            <li class="flex flex-col items-center gap-2"><span class="h-14 w-14 rounded-full bg-primaria-100 ring-1 ring-inset ring-primaria-300 dark:bg-primaria-500/20"></span><code>full</code></li>
                         </ul>
                     </article>
                     <article class="card gap-4">
                         <h3 class="text-lg">Sombras</h3>
                         <ul class="grid grid-cols-3 gap-4 text-center">
-                            <li class="flex flex-col items-center gap-2"><span class="h-14 w-full rounded-midia bg-superficie shadow-header"></span><code>header</code></li>
-                            <li class="flex flex-col items-center gap-2"><span class="h-14 w-full rounded-midia bg-superficie shadow-cartao"></span><code>cartao</code></li>
-                            <li class="flex flex-col items-center gap-2"><span class="h-14 w-full rounded-midia bg-superficie shadow-cartao-hover"></span><code class="whitespace-nowrap">cartao-hover</code></li>
+                            <li class="flex flex-col items-center gap-2"><span class="h-14 w-full rounded-midia bg-superficie shadow-header dark:bg-superficie-escuro"></span><code>header</code></li>
+                            <li class="flex flex-col items-center gap-2"><span class="h-14 w-full rounded-midia bg-superficie shadow-cartao dark:bg-superficie-escuro"></span><code>cartao</code></li>
+                            <li class="flex flex-col items-center gap-2"><span class="h-14 w-full rounded-midia bg-superficie shadow-cartao-hover dark:bg-superficie-escuro"></span><code class="whitespace-nowrap">cartao-hover</code></li>
                         </ul>
                     </article>
                 </div>
@@ -247,17 +252,17 @@
 
         <section id="componentes" class="mx-auto max-w-conteudo scroll-mt-32 px-gutter py-secao-sm sm:scroll-mt-20 md:py-secao" aria-labelledby="componentes-titulo">
             <header class="mb-cartao flex flex-col gap-2">
-                <h2 id="componentes-titulo" class="text-2xl text-primaria-600 md:text-secao">Componentes</h2>
-                <p class="max-w-prose text-texto-suave">Classe base + modificador, definidos em <code>@layer components</code> no <code>src/input.css</code>. Use <kbd class="rounded border border-borda-forte/40 bg-superficie px-1.5 font-mono text-xs">Tab</kbd> para ver os estados de foco.</p>
+                <h2 id="componentes-titulo" class="text-2xl text-primaria-600 md:text-secao dark:text-primaria-400">Componentes</h2>
+                <p class="max-w-prose text-texto-suave dark:text-texto-suave-escuro">Classe base + modificador, definidos em <code>@layer components</code> no <code>src/input.css</code>. Use <kbd class="rounded border border-borda-forte/40 bg-superficie px-1.5 font-mono text-xs dark:border-borda-forte-escuro/40 dark:bg-superficie-escuro">Tab</kbd> para ver os estados de foco.</p>
             </header>
 
             <div class="flex flex-col gap-secao-sm">
 
                 <article id="botoes" class="scroll-mt-32 sm:scroll-mt-20" aria-labelledby="botoes-titulo">
-                    <h3 id="botoes-titulo" class="mb-4 text-xl text-texto">Botão <code>.btn</code></h3>
+                    <h3 id="botoes-titulo" class="mb-4 text-xl text-texto dark:text-texto-escuro">Botão <code>.btn</code></h3>
                     <div class="card gap-6">
                         <div class="flex flex-col gap-2">
-                            <p class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Variantes</p>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-texto-suave dark:text-texto-suave-escuro">Variantes</p>
                             <div class="flex flex-wrap items-center gap-3">
                                 <button type="button" class="btn btn-primario">Primário</button>
                                 <button type="button" class="btn btn-secundario">Secundário</button>
@@ -266,7 +271,7 @@
                             </div>
                         </div>
                         <div class="flex flex-col gap-2">
-                            <p class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Tamanho, forma e estado</p>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-texto-suave dark:text-texto-suave-escuro">Tamanho, forma e estado</p>
                             <div class="flex flex-wrap items-center gap-3">
                                 <button type="button" class="btn btn-primario btn-sm">
                                     <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -283,7 +288,7 @@
                 </article>
 
                 <article id="cards" class="scroll-mt-32 sm:scroll-mt-20" aria-labelledby="cards-titulo">
-                    <h3 id="cards-titulo" class="mb-4 text-xl text-texto">Card <code>.card</code></h3>
+                    <h3 id="cards-titulo" class="mb-4 text-xl text-texto dark:text-texto-escuro">Card <code>.card</code></h3>
 
                     <div class="grid gap-grade sm:grid-cols-2 lg:grid-cols-3">
                         <div class="card gap-4">
@@ -301,30 +306,30 @@
 
                         <div class="card card-interativo gap-4">
                             <p><code>.card .card-interativo</code></p>
-                            <div class="grid aspect-video place-items-center rounded-midia bg-midia text-primaria-600" aria-hidden="true">
+                            <div class="grid aspect-video place-items-center rounded-midia bg-midia text-primaria-600 dark:bg-midia-escuro dark:text-primaria-400" aria-hidden="true">
                                 <svg class="h-12 w-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
                             </div>
                             <h4 class="text-xl">Sistema Antifurto (ESP32)</h4>
-                            <p class="text-sm text-texto-suave">Controle de acesso com conectividade Wi-Fi.</p>
+                            <p class="text-sm text-texto-suave dark:text-texto-suave-escuro">Controle de acesso com conectividade Wi-Fi.</p>
                             <a href="https://github.com/viniciusreis81" target="_blank" rel="noopener" class="btn btn-primario btn-sm mt-auto self-start">Ver repositório</a>
                         </div>
 
                         <div class="card card-destaque gap-2 sm:col-span-2 lg:col-span-1">
                             <p class="mb-2"><code>.card .card-destaque</code></p>
                             <h4 class="text-xl">Trainee Desktop</h4>
-                            <p class="font-semibold text-primaria-700">Asimov Jr.</p>
-                            <p class="text-sm italic text-texto-suave">2026 — Presente</p>
+                            <p class="font-semibold text-primaria-700 dark:text-primaria-300">Asimov Jr.</p>
+                            <p class="text-sm italic text-texto-suave dark:text-texto-suave-escuro">2026 — Presente</p>
                             <p class="text-sm">Capacitação em Python, C, HTML/CSS, TypeScript, Angular e Tailwind.</p>
                         </div>
                     </div>
 
-                    <h4 class="mb-4 mt-cartao text-base text-texto">Composição: tarefa (prévia do Angular)</h4>
+                    <h4 class="mb-4 mt-cartao text-base text-texto dark:text-texto-escuro">Composição: tarefa (prévia do Angular)</h4>
                     <div class="grid gap-grade md:grid-cols-2">
                         <div class="card card-interativo gap-4">
                             <div class="flex items-start justify-between gap-3">
                                 <div>
                                     <h5 class="font-display text-lg font-bold leading-tight">Simular lógica do robô no Quartus</h5>
-                                    <p class="text-sm text-texto-suave">Prazo: 12/12/2026</p>
+                                    <p class="text-sm text-texto-suave dark:text-texto-suave-escuro">Prazo: 12/12/2026</p>
                                 </div>
                                 <span class="badge badge-erro">Alta</span>
                             </div>
@@ -332,7 +337,7 @@
                                 <span class="badge badge-alerta"><span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></span>Em andamento</span>
                                 <span class="badge badge-primaria">FPGA</span>
                             </div>
-                            <div class="mt-auto flex flex-wrap gap-2 border-t border-borda pt-4">
+                            <div class="mt-auto flex flex-wrap gap-2 border-t border-borda pt-4 dark:border-borda-escuro">
                                 <button type="button" class="btn btn-primario btn-sm">Concluir</button>
                                 <button type="button" class="btn btn-fantasma btn-sm">Editar</button>
                                 <button type="button" class="btn btn-perigo btn-sm sm:ml-auto">Excluir</button>
@@ -342,8 +347,8 @@
                         <div class="card card-interativo gap-4">
                             <div class="flex items-start justify-between gap-3">
                                 <div>
-                                    <h5 class="font-display text-lg font-bold leading-tight text-texto-suave line-through">Escrever README da Semana 4</h5>
-                                    <p class="text-sm text-texto-suave">Prazo: 08/12/2026</p>
+                                    <h5 class="font-display text-lg font-bold leading-tight text-texto-suave line-through dark:text-texto-suave-escuro">Escrever README da Semana 4</h5>
+                                    <p class="text-sm text-texto-suave dark:text-texto-suave-escuro">Prazo: 08/12/2026</p>
                                 </div>
                                 <span class="badge badge-info">Baixa</span>
                             </div>
@@ -351,7 +356,7 @@
                                 <span class="badge badge-sucesso"><span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></span>Concluída</span>
                                 <span class="badge badge-primaria">Docs</span>
                             </div>
-                            <div class="mt-auto flex flex-wrap gap-2 border-t border-borda pt-4">
+                            <div class="mt-auto flex flex-wrap gap-2 border-t border-borda pt-4 dark:border-borda-escuro">
                                 <button type="button" class="btn btn-secundario btn-sm">Reabrir</button>
                                 <button type="button" class="btn btn-fantasma btn-sm">Editar</button>
                                 <button type="button" class="btn btn-perigo btn-sm sm:ml-auto">Excluir</button>
@@ -364,13 +369,13 @@
                 </article>
 
                 <article id="inputs" class="scroll-mt-32 sm:scroll-mt-20" aria-labelledby="inputs-titulo">
-                    <h3 id="inputs-titulo" class="mb-4 text-xl text-texto">Input <code>.input</code> + <code>.rotulo</code></h3>
+                    <h3 id="inputs-titulo" class="mb-4 text-xl text-texto dark:text-texto-escuro">Input <code>.input</code> + <code>.rotulo</code></h3>
                     <div class="card gap-6">
                         <div class="grid gap-grade sm:grid-cols-2">
                             <div>
                                 <label for="ds-titulo" class="rotulo">Título da tarefa</label>
                                 <input id="ds-titulo" type="text" class="input" placeholder="Ex.: Montar protótipo no Figma" aria-describedby="ds-titulo-ajuda">
-                                <p id="ds-titulo-ajuda" class="mt-1.5 text-xs text-texto-suave">Máximo de 60 caracteres.</p>
+                                <p id="ds-titulo-ajuda" class="mt-1.5 text-xs text-texto-suave dark:text-texto-suave-escuro">Máximo de 60 caracteres.</p>
                             </div>
                             <div>
                                 <label for="ds-email" class="rotulo">E-mail</label>
@@ -387,7 +392,7 @@
                             <div>
                                 <label for="ds-prazo" class="rotulo">Prazo (com erro)</label>
                                 <input id="ds-prazo" type="text" class="input" value="31/02/2026" aria-invalid="true" aria-describedby="ds-prazo-erro">
-                                <p id="ds-prazo-erro" class="mt-1.5 text-xs font-semibold text-erro-forte">Informe uma data válida.</p>
+                                <p id="ds-prazo-erro" class="mt-1.5 text-xs font-semibold text-erro-forte dark:text-erro">Informe uma data válida.</p>
                             </div>
                             <div>
                                 <label for="ds-responsavel" class="rotulo">Responsável (desabilitado)</label>
@@ -414,11 +419,11 @@
                 </article>
 
                 <article id="badges" class="scroll-mt-32 sm:scroll-mt-20" aria-labelledby="badges-titulo">
-                    <h3 id="badges-titulo" class="mb-4 text-xl text-texto">Badge <code>.badge</code></h3>
+                    <h3 id="badges-titulo" class="mb-4 text-xl text-texto dark:text-texto-escuro">Badge <code>.badge</code></h3>
                     <div class="card gap-6">
                         <div class="grid gap-6 md:grid-cols-3">
                             <div class="flex flex-col gap-2">
-                                <p class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Status</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-texto-suave dark:text-texto-suave-escuro">Status</p>
                                 <div class="flex flex-wrap gap-2">
                                     <span class="badge badge-neutro"><span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></span>Pendente</span>
                                     <span class="badge badge-alerta"><span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></span>Em andamento</span>
@@ -427,7 +432,7 @@
                                 </div>
                             </div>
                             <div class="flex flex-col gap-2">
-                                <p class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Prioridade</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-texto-suave dark:text-texto-suave-escuro">Prioridade</p>
                                 <div class="flex flex-wrap gap-2">
                                     <span class="badge badge-info">Baixa</span>
                                     <span class="badge badge-alerta">Média</span>
@@ -435,7 +440,7 @@
                                 </div>
                             </div>
                             <div class="flex flex-col gap-2">
-                                <p class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Tecnologias</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-texto-suave dark:text-texto-suave-escuro">Tecnologias</p>
                                 <div class="flex flex-wrap gap-2">
                                     <span class="badge badge-primaria">C</span>
                                     <span class="badge badge-primaria">Python</span>
@@ -455,8 +460,8 @@
         <section id="playground" class="mx-auto max-w-conteudo scroll-mt-32 px-gutter py-secao-sm sm:scroll-mt-20 md:py-secao" aria-labelledby="playground-titulo">
             <header class="mb-cartao flex flex-col gap-2">
                 <span class="badge badge-primaria self-start">Visão única</span>
-                <h2 id="playground-titulo" class="text-2xl text-primaria-600 md:text-secao">Playground do Portfólio</h2>
-                <p class="max-w-prose text-texto-suave">Monte um card de projeto ao vivo com os componentes do design system e copie o HTML pronto para o portfólio.</p>
+                <h2 id="playground-titulo" class="text-2xl text-primaria-600 md:text-secao dark:text-primaria-400">Playground do Portfólio</h2>
+                <p class="max-w-prose text-texto-suave dark:text-texto-suave-escuro">Monte um card de projeto ao vivo com os componentes do design system e copie o HTML pronto para o portfólio.</p>
             </header>
 
             <div class="grid grid-cols-1 gap-cartao lg:grid-cols-2 lg:items-start">
@@ -474,7 +479,7 @@
                     <div>
                         <div class="mb-1.5 flex items-baseline justify-between gap-3">
                             <label for="pg-titulo" class="rotulo mb-0">Título</label>
-                            <span class="font-mono text-xs text-texto-suave" data-contador="pg-titulo" aria-hidden="true"></span>
+                            <span class="font-mono text-xs text-texto-suave dark:text-texto-suave-escuro" data-contador="pg-titulo" aria-hidden="true"></span>
                         </div>
                         <input id="pg-titulo" name="titulo" type="text" class="input" maxlength="60" autocomplete="off">
                     </div>
@@ -482,7 +487,7 @@
                     <div>
                         <div class="mb-1.5 flex items-baseline justify-between gap-3">
                             <label for="pg-descricao" class="rotulo mb-0">Descrição curta</label>
-                            <span class="font-mono text-xs text-texto-suave" data-contador="pg-descricao" aria-hidden="true"></span>
+                            <span class="font-mono text-xs text-texto-suave dark:text-texto-suave-escuro" data-contador="pg-descricao" aria-hidden="true"></span>
                         </div>
                         <textarea id="pg-descricao" name="descricao" rows="3" class="input resize-y" maxlength="140"></textarea>
                     </div>
@@ -515,11 +520,11 @@
                             <div class="flex flex-wrap gap-2">
                                 <label class="relative cursor-pointer">
                                     <input type="radio" name="estiloCard" value="padrao" class="peer sr-only" checked>
-                                    <span class="btn btn-fantasma btn-sm border-borda-forte/40 peer-checked:border-primaria-600 peer-checked:bg-primaria-50 peer-checked:text-primaria-700 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primaria-600">Padrão</span>
+                                    <span class="btn btn-fantasma btn-sm border-borda-forte/40 peer-checked:border-primaria-600 peer-checked:bg-primaria-50 peer-checked:text-primaria-700 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primaria-600 dark:border-borda-forte-escuro/40 dark:peer-checked:bg-primaria-500/15 dark:peer-checked:text-primaria-300">Padrão</span>
                                 </label>
                                 <label class="relative cursor-pointer">
                                     <input type="radio" name="estiloCard" value="destaque" class="peer sr-only">
-                                    <span class="btn btn-fantasma btn-sm border-borda-forte/40 peer-checked:border-primaria-600 peer-checked:bg-primaria-50 peer-checked:text-primaria-700 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primaria-600">Destaque lateral</span>
+                                    <span class="btn btn-fantasma btn-sm border-borda-forte/40 peer-checked:border-primaria-600 peer-checked:bg-primaria-50 peer-checked:text-primaria-700 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primaria-600 dark:border-borda-forte-escuro/40 dark:peer-checked:bg-primaria-500/15 dark:peer-checked:text-primaria-300">Destaque lateral</span>
                                 </label>
                             </div>
                         </fieldset>
@@ -553,15 +558,15 @@
 
                 <div class="flex min-w-0 flex-col gap-grade lg:sticky lg:top-24">
                     <div class="flex flex-col gap-3">
-                        <p class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Prévia ao vivo</p>
-                        <div class="grid min-h-[18rem] place-items-center rounded-cartao border-2 border-dashed border-borda-forte/30 bg-midia/50 p-5 sm:p-cartao">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-texto-suave dark:text-texto-suave-escuro">Prévia ao vivo</p>
+                        <div class="grid min-h-[18rem] place-items-center rounded-cartao border-2 border-dashed border-borda-forte/30 bg-midia/50 p-5 sm:p-cartao dark:border-borda-forte-escuro/30 dark:bg-midia-escuro/50">
                             <div id="pg-previa" class="w-full max-w-sm" aria-live="polite"></div>
                         </div>
                     </div>
 
                     <div class="flex flex-col gap-3">
                         <div class="flex items-center justify-between gap-3">
-                            <p class="text-xs font-semibold uppercase tracking-wider text-texto-suave">HTML gerado</p>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-texto-suave dark:text-texto-suave-escuro">HTML gerado</p>
                             <button type="button" id="pg-copiar" class="btn btn-secundario btn-sm min-w-[7.5rem]">Copiar HTML</button>
                         </div>
                         <pre><code id="pg-codigo"></code></pre>
@@ -573,8 +578,8 @@
 
     </main>
 
-    <footer class="border-t border-borda">
-        <p class="mx-auto max-w-conteudo px-gutter py-cartao text-center text-sm text-texto-suave">
+    <footer class="border-t border-borda dark:border-borda-escuro">
+        <p class="mx-auto max-w-conteudo px-gutter py-cartao text-center text-sm text-texto-suave dark:text-texto-suave-escuro">
             &copy; 2026 - Vinicius Reis. Design system do Portfólio v2 · Capacitação Desktop da Asimov Jr.
         </p>
     </footer>

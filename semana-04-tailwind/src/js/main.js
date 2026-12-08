@@ -1,3 +1,58 @@
+const CHAVE_TEMA = "tema-portfolio";
+const consultaTemaEscuro = window.matchMedia("(prefers-color-scheme: dark)");
+
+function lerTemaSalvo() {
+  try {
+    const tema = localStorage.getItem(CHAVE_TEMA);
+    return tema === "escuro" || tema === "claro" ? tema : null;
+  } catch {
+    return null;
+  }
+}
+
+function salvarTema(tema) {
+  try {
+    localStorage.setItem(CHAVE_TEMA, tema);
+  } catch {
+    return;
+  }
+}
+
+function atualizarBotaoTema(escuro) {
+  const botaoTema = document.getElementById("btn-tema");
+
+  if (!botaoTema) {
+    return;
+  }
+
+  const rotulo = escuro ? "Ativar modo claro" : "Ativar modo escuro";
+  botaoTema.setAttribute("aria-label", rotulo);
+  botaoTema.title = rotulo;
+}
+
+function aplicarTema(tema) {
+  const escuro = tema === "escuro";
+  document.documentElement.classList.toggle("dark", escuro);
+  atualizarBotaoTema(escuro);
+}
+
+function iniciarTema() {
+  aplicarTema(lerTemaSalvo() ?? (consultaTemaEscuro.matches ? "escuro" : "claro"));
+
+  document.getElementById("btn-tema")?.addEventListener("click", () => {
+    const escuro = document.documentElement.classList.toggle("dark");
+    const tema = escuro ? "escuro" : "claro";
+    salvarTema(tema);
+    atualizarBotaoTema(escuro);
+  });
+
+  consultaTemaEscuro.addEventListener("change", (evento) => {
+    if (!lerTemaSalvo()) {
+      aplicarTema(evento.matches ? "escuro" : "claro");
+    }
+  });
+}
+
 const LINK_GITHUB = "https://github.com/viniciusreis81";
 const TEMPO_FEEDBACK_MS = 2000;
 
@@ -97,7 +152,7 @@ function montarCardHtml(estado) {
     `<article class="${ESTILOS_CARD[estado.estiloCard]}">`,
     `  <span class="${area.classe} self-start">${escaparHtml(area.rotulo)}</span>`,
     `  <h3 class="text-xl">${escaparHtml(estado.titulo)}</h3>`,
-    `  <p class="text-sm text-texto-suave">${escaparHtml(estado.descricao)}</p>`,
+    `  <p class="text-sm text-texto-suave dark:text-texto-suave-escuro">${escaparHtml(estado.descricao)}</p>`,
     `  <a href="${LINK_GITHUB}" target="_blank" rel="noopener" class="${ESTILOS_BOTAO[estado.estiloBotao]}">${escaparHtml(estado.textoBotao)}</a>`,
     `</article>`,
   ].join("\n");
@@ -218,4 +273,5 @@ function iniciarPlayground() {
   renderizar();
 }
 
+iniciarTema();
 iniciarPlayground();

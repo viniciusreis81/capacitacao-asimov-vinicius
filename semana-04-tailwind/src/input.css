@@ -7,8 +7,19 @@
     @apply motion-safe:scroll-smooth;
   }
 
+  html.dark {
+    color-scheme: dark;
+  }
+
+  .dark *,
+  .dark ::before,
+  .dark ::after {
+    @apply ring-offset-superficie-escuro;
+  }
+
   body {
     @apply bg-fundo font-sans leading-relaxed text-texto antialiased transition-colors duration-400;
+    @apply dark:bg-fundo-escuro dark:text-texto-escuro;
   }
 
   h1,
@@ -20,40 +31,47 @@
 
   pre {
     @apply overflow-x-auto rounded-midia bg-texto p-4 font-mono text-sm leading-relaxed text-fundo;
+    @apply dark:bg-midia-escuro dark:text-texto-escuro dark:ring-1 dark:ring-borda-escuro;
   }
 
   :not(pre) > code {
     @apply rounded bg-midia px-1.5 py-0.5 font-mono text-[0.8em] text-texto;
+    @apply dark:bg-midia-escuro dark:text-texto-escuro;
   }
 
   ::selection {
     @apply bg-primaria-200 text-texto;
+    @apply dark:bg-primaria-700 dark:text-white;
   }
 }
-
 
 @layer components {
   .btn {
     @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-botao border-2 border-transparent px-5 py-2.5 text-sm font-semibold leading-none transition duration-300 ease-out;
     @apply motion-safe:hover:-translate-y-0.5;
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaria-500 focus-visible:ring-offset-2 focus-visible:ring-offset-fundo;
+    @apply dark:focus-visible:ring-primaria-400 dark:focus-visible:ring-offset-fundo-escuro;
     @apply disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50;
   }
 
   .btn-primario {
     @apply bg-primaria-600 text-white hover:bg-primaria-700 hover:shadow-cartao-hover;
+    @apply dark:hover:bg-primaria-500;
   }
 
   .btn-secundario {
     @apply border-primaria-600 bg-transparent text-primaria-700 hover:bg-primaria-600 hover:text-white hover:shadow-cartao-hover;
+    @apply dark:border-primaria-500 dark:text-primaria-300 dark:hover:bg-primaria-600 dark:hover:text-white;
   }
 
   .btn-fantasma {
     @apply bg-transparent text-texto hover:bg-primaria-50 hover:text-primaria-700 motion-safe:hover:translate-y-0;
+    @apply dark:text-texto-escuro dark:hover:bg-primaria-500/15 dark:hover:text-primaria-300;
   }
 
   .btn-perigo {
     @apply border-erro-forte bg-transparent text-erro-forte hover:bg-erro-forte hover:text-white focus-visible:ring-erro-forte;
+    @apply dark:border-erro dark:text-erro dark:hover:bg-erro dark:hover:text-fundo-escuro dark:focus-visible:ring-erro;
   }
 
   .btn-sm {
@@ -64,22 +82,23 @@
     @apply rounded-full;
   }
 
- 
   .card {
     @apply flex flex-col rounded-cartao border border-borda bg-superficie p-cartao shadow-cartao transition duration-300;
+    @apply dark:border-borda-escuro dark:bg-superficie-escuro dark:shadow-none;
   }
 
   .card-interativo {
     @apply hover:shadow-cartao-hover motion-safe:hover:-translate-y-1;
+    @apply dark:hover:border-primaria-500/40;
   }
 
   .card-destaque {
     @apply border-l-[5px] border-l-primaria-500;
   }
 
-  
   .rotulo {
     @apply mb-1.5 block text-sm font-semibold text-texto;
+    @apply dark:text-texto-escuro;
   }
 
   .input {
@@ -88,34 +107,43 @@
     @apply focus-visible:border-primaria-600 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primaria-500/20;
     @apply disabled:cursor-not-allowed disabled:border-borda disabled:bg-midia disabled:text-texto-suave;
     @apply aria-[invalid=true]:border-erro-forte aria-[invalid=true]:focus-visible:ring-erro/25;
+    @apply dark:border-borda-forte-escuro/60 dark:bg-midia-escuro dark:text-texto-escuro dark:placeholder:text-texto-suave-escuro/70;
+    @apply dark:hover:border-borda-forte-escuro dark:focus-visible:border-primaria-400 dark:focus-visible:ring-primaria-400/20;
+    @apply dark:disabled:border-borda-escuro dark:disabled:bg-superficie-escuro dark:disabled:text-texto-suave-escuro;
+    @apply dark:aria-[invalid=true]:border-erro;
   }
 
-  
   .badge {
     @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold leading-none ring-1 ring-inset;
   }
 
   .badge-primaria {
     @apply bg-primaria-50 text-primaria-800 ring-primaria-200;
+    @apply dark:bg-primaria-500/15 dark:text-primaria-200 dark:ring-primaria-500/30;
   }
 
   .badge-neutro {
     @apply bg-midia text-texto ring-borda-forte/30;
+    @apply dark:bg-midia-escuro dark:text-texto-escuro dark:ring-borda-forte-escuro/50;
   }
 
   .badge-sucesso {
     @apply bg-sucesso-claro text-sucesso-forte ring-sucesso/30;
+    @apply dark:bg-sucesso/20 dark:text-sucesso-claro dark:ring-sucesso/40;
   }
 
   .badge-alerta {
     @apply bg-alerta-claro text-alerta-forte ring-alerta/50;
+    @apply dark:bg-alerta/15 dark:text-alerta dark:ring-alerta/30;
   }
 
   .badge-erro {
     @apply bg-erro-claro text-erro-forte ring-erro/40;
+    @apply dark:bg-erro/15 dark:text-erro dark:ring-erro/30;
   }
 
   .badge-info {
     @apply bg-info-claro text-info-forte ring-info/20;
+    @apply dark:bg-info-claro/10 dark:text-info-claro dark:ring-info-claro/20;
   }
 }
