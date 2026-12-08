@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Design system do portfólio de Vinícius Reis: cores, tipografia, espaçamentos e componentes em Tailwind CSS.">
+    <title>Design System - Vinícius Reis</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./src/output.css">
+    <script src="./src/js/main.js" defer></script>
+</head>
+<body class="min-h-screen">
+
+    <a href="#conteudo" class="btn btn-primario btn-sm sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-[60]">Pular para o conteúdo</a>
+
+    <header class="sticky top-0 z-50 border-b border-borda bg-superficie/90 shadow-header backdrop-blur">
+        <div class="mx-auto flex max-w-conteudo flex-col gap-3 px-gutter py-3 sm:flex-row sm:items-center sm:justify-between">
+            <a href="./index.html" class="font-display text-lg font-bold text-texto">
+                Vinícius<span class="text-primaria-600">.ds</span>
+            </a>
+
+            <nav aria-label="Seções do design system" class="flex items-center gap-2">
+                <ul class="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1 sm:pb-0">
+                    <li><a href="#cores" class="btn btn-fantasma btn-sm">Cores</a></li>
+                    <li><a href="#tipografia" class="btn btn-fantasma btn-sm">Tipografia</a></li>
+                    <li><a href="#espacamentos" class="btn btn-fantasma btn-sm">Espaçamentos</a></li>
+                    <li><a href="#componentes" class="btn btn-fantasma btn-sm">Componentes</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="conteudo">
+
+        <section id="inicio" class="mx-auto grid max-w-conteudo gap-cartao px-gutter py-secao-sm md:py-secao lg:grid-cols-[1.4fr_1fr] lg:items-center">
+            <div class="flex flex-col gap-5">
+                <div class="flex flex-wrap gap-2">
+                    <span class="badge badge-primaria">v1.0</span>
+                    <span class="badge badge-neutro">Tailwind CSS v3</span>
+                    <span class="badge badge-info">Semana 4</span>
+                </div>
+
+                <h1 class="text-4xl text-texto sm:text-display">
+                    Design System do <span class="text-primaria-600">Portfólio v2</span>
+                </h1>
+
+                <p class="max-w-prose text-texto-suave">
+                    Tokens e componentes extraídos da identidade visual do meu portfólio da Semana 2.
+                    A mesma base será reaproveitada no Gerenciador de Tarefas em Angular.
+                </p>
+
+                <div class="flex flex-col gap-3 sm:flex-row">
+                    <a href="#componentes" class="btn btn-primario">Ver componentes</a>
+                    <a href="./index.html" class="btn btn-secundario btn-pilula">Voltar ao portfólio</a>
+                </div>
+            </div>
+
+            <aside class="card card-destaque gap-4" aria-labelledby="principios-titulo">
+                <h2 id="principios-titulo" class="text-xl text-texto">Princípios</h2>
+                <ul class="flex flex-col gap-3 text-sm text-texto-suave">
+                    <li><strong class="text-texto">Consistência:</strong> cores, raios e sombras vêm só do <code>tailwind.config.js</code>.</li>
+                    <li><strong class="text-texto">Acessibilidade:</strong> foco visível em tudo que é interativo e textos com contraste AA.</li>
+                    <li><strong class="text-texto">Reuso:</strong> 4 componentes com classe base + modificadores, prontos para o Angular.</li>
+                </ul>
+            </aside>
+        </section>
+
+        <section id="cores" class="mx-auto max-w-conteudo scroll-mt-32 px-gutter py-secao-sm sm:scroll-mt-20 md:py-secao" aria-labelledby="cores-titulo">
+            <header class="mb-cartao flex flex-col gap-2">
+                <h2 id="cores-titulo" class="text-2xl text-primaria-600 md:text-secao">Cores</h2>
+                <p class="max-w-prose text-texto-suave">A cor da marca é o <code>#2A9D8F</code> (primaria-500). Para texto e botões sobre fundo claro, use 600 ou mais escuro.</p>
+            </header>
+
+            <h3 class="mb-4 text-lg text-texto">Primária</h3>
+            <ul class="mb-secao-sm grid grid-cols-2 gap-3 sm:grid-cols-5 lg:grid-cols-10">
+                <li class="flex flex-col gap-2"><span class="h-16 rounded-midia border border-borda bg-primaria-50"></span><span class="text-xs font-semibold">50</span><code class="self-start">#EEF7F6</code></li>
+                <li class="flex flex-col gap-2"><span class="h-16 rounded-midia bg-primaria-100"></span><span class="text-xs font-semibold">100</span><code class="self-start">#D9EDEB</code></li>
+                <li class="flex flex-col gap-2"><span class="h-16 rounded-midia bg-primaria-200"></span><span class="text-xs font-semibold">200</span><code class="self-start">#B2DCD7</code></li>
+                <li class="flex flex-col gap-2"><span class="h-16 rounded-midia bg-primaria-300"></span><span class="text-xs font-semibold">300</span><code class="self-start">#88C8C0</code></li>
+                <li class="flex flex-col gap-2"><span class="h-16 rounded-midia bg-primaria-400"></span><span class="text-xs font-semibold">400</span><code class="self-start">#59B3A8</code></li>
+                <li class="flex flex-col gap-2"><span class="h-16 rounded-midia bg-primaria-500 ring-2 ring-primaria-500 ring-offset-2 ring-offset-fundo"></span><span class="text-xs font-semibold">500 · marca</span><code class="self-start">#2A9D8F</code></li>
+                <li class="flex flex-col gap-2"><span class="h-16 rounded-midia bg-primaria-600"></span><span class="text-xs font-semibold">600 · ação</span><code class="self-start">#218276</code></li>
+                <li class="flex flex-col gap-2"><span class="h-16 rounded-midia bg-primaria-700"></span><span class="text-xs font-semibold">700 · hover</span><code class="self-start">#1B645C</code></li>
+                <li class="flex flex-col gap-2"><span class="h-16 rounded-midia bg-primaria-800"></span><span class="text-xs font-semibold">800</span><code class="self-start">#144B45</code></li>
+                <li class="flex flex-col gap-2"><span class="h-16 rounded-midia bg-primaria-900"></span><span class="text-xs font-semibold">900</span><code class="self-start">#0E3531</code></li>
+            </ul>
+
+            <h3 class="mb-1 text-lg text-texto">Superfícies e texto</h3>
+            <p class="mb-4 text-sm text-texto-suave">Cada token tem par claro / escuro (<code>-escuro</code>), já pronto para o modo escuro.</p>
+            <ul class="mb-secao-sm grid gap-grade sm:grid-cols-2 lg:grid-cols-3">
+                <li class="card gap-3 p-5">
+                    <div class="flex h-14 overflow-hidden rounded-midia border border-borda"><span class="flex-1 bg-fundo"></span><span class="flex-1 bg-fundo-escuro"></span></div>
+                    <p class="font-semibold">fundo</p>
+                    <p class="text-xs text-texto-suave"><code>#F8F9FA</code> / <code>#121212</code></p>
+                </li>
+                <li class="card gap-3 p-5">
+                    <div class="flex h-14 overflow-hidden rounded-midia border border-borda"><span class="flex-1 bg-superficie"></span><span class="flex-1 bg-superficie-escuro"></span></div>
+                    <p class="font-semibold">superficie</p>
+                    <p class="text-xs text-texto-suave"><code>#FFFFFF</code> / <code>#1E1E1E</code></p>
+                </li>
+                <li class="card gap-3 p-5">
+                    <div class="flex h-14 overflow-hidden rounded-midia border border-borda"><span class="flex-1 bg-midia"></span><span class="flex-1 bg-midia-escuro"></span></div>
+                    <p class="font-semibold">midia</p>
+                    <p class="text-xs text-texto-suave"><code>#E9ECEF</code> / <code>#2A2A2A</code></p>
+                </li>
+                <li class="card gap-3 p-5">
+                    <div class="flex h-14 overflow-hidden rounded-midia border border-borda"><span class="flex-1 bg-texto"></span><span class="flex-1 bg-texto-escuro"></span></div>
+                    <p class="font-semibold">texto</p>
+                    <p class="text-xs text-texto-suave"><code>#2C3E50</code> / <code>#E0E0E0</code></p>
+                </li>
+                <li class="card gap-3 p-5">
+                    <div class="flex h-14 overflow-hidden rounded-midia border border-borda"><span class="flex-1 bg-texto-suave"></span><span class="flex-1 bg-texto-suave-escuro"></span></div>
+                    <p class="font-semibold">texto-suave</p>
+                    <p class="text-xs text-texto-suave"><code>#5D6D7E</code> / <code>#A0A0A0</code></p>
+                </li>
+                <li class="card gap-3 p-5">
+                    <div class="flex h-14 overflow-hidden rounded-midia border border-borda"><span class="flex-1 bg-borda"></span><span class="flex-1 bg-borda-escuro"></span><span class="flex-1 bg-borda-forte"></span><span class="flex-1 bg-borda-forte-escuro"></span></div>
+                    <p class="font-semibold">borda · borda-forte</p>
+                    <p class="text-xs text-texto-suave"><code>#E9ECEF</code> / <code>#333333</code> · <code>#7B8794</code> / <code>#757575</code></p>
+                </li>
+            </ul>
+
+            <h3 class="mb-1 text-lg text-texto">Status</h3>
+            <p class="mb-4 text-sm text-texto-suave">Da mesma família Coolors do <code>#2A9D8F</code>. <code>claro</code> = fundo, <code>forte</code> = texto.</p>
+            <ul class="grid gap-grade sm:grid-cols-2 lg:grid-cols-4">
+                <li class="card gap-3 p-5">
+                    <div class="flex h-14 overflow-hidden rounded-midia"><span class="flex-1 bg-sucesso-claro"></span><span class="flex-1 bg-sucesso"></span><span class="flex-1 bg-sucesso-forte"></span></div>
+                    <p class="font-semibold">sucesso</p>
+                    <p class="text-xs text-texto-suave">Concluída</p>
+                </li>
+                <li class="card gap-3 p-5">
+                    <div class="flex h-14 overflow-hidden rounded-midia"><span class="flex-1 bg-alerta-claro"></span><span class="flex-1 bg-alerta"></span><span class="flex-1 bg-alerta-forte"></span></div>
+                    <p class="font-semibold">alerta</p>
+                    <p class="text-xs text-texto-suave">Em andamento · prioridade média</p>
+                </li>
+                <li class="card gap-3 p-5">
+                    <div class="flex h-14 overflow-hidden rounded-midia"><span class="flex-1 bg-erro-claro"></span><span class="flex-1 bg-erro"></span><span class="flex-1 bg-erro-forte"></span></div>
+                    <p class="font-semibold">erro</p>
+                    <p class="text-xs text-texto-suave">Atrasada · prioridade alta · excluir</p>
+                </li>
+                <li class="card gap-3 p-5">
+                    <div class="flex h-14 overflow-hidden rounded-midia"><span class="flex-1 bg-info-claro"></span><span class="flex-1 bg-info"></span></div>
+                    <p class="font-semibold">info</p>
+                    <p class="text-xs text-texto-suave">Informação · prioridade baixa</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="tipografia" class="mx-auto max-w-conteudo scroll-mt-32 px-gutter py-secao-sm sm:scroll-mt-20 md:py-secao" aria-labelledby="tipografia-titulo">
+            <header class="mb-cartao flex flex-col gap-2">
+                <h2 id="tipografia-titulo" class="text-2xl text-primaria-600 md:text-secao">Tipografia</h2>
+                <p class="max-w-prose text-texto-suave">Inter substitui a Segoe UI no corpo (que continua como fallback). Space Grotesk dá o tom técnico aos títulos.</p>
+            </header>
+
+            <div class="mb-secao-sm grid gap-grade md:grid-cols-3">
+                <article class="card gap-2">
+                    <p class="font-display text-5xl font-bold text-primaria-600">Aa</p>
+                    <h3 class="text-lg">Space Grotesk</h3>
+                    <p class="text-sm text-texto-suave"><code>font-display</code> · títulos (h1 a h4) · 500 a 700</p>
+                </article>
+                <article class="card gap-2">
+                    <p class="font-sans text-5xl font-semibold text-primaria-600">Aa</p>
+                    <h3 class="text-lg">Inter</h3>
+                    <p class="text-sm text-texto-suave"><code>font-sans</code> · corpo e interface · 400 a 700</p>
+                </article>
+                <article class="card gap-2">
+                    <p class="font-mono text-5xl text-primaria-600">Aa</p>
+                    <h3 class="text-lg">JetBrains Mono</h3>
+                    <p class="text-sm text-texto-suave"><code>font-mono</code> · tokens e código · 400 a 500</p>
+                </article>
+            </div>
+
+            <h3 class="mb-4 text-lg text-texto">Escala</h3>
+            <ul class="card divide-y divide-borda p-0">
+                <li class="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:gap-6">
+                    <code class="shrink-0 self-start sm:w-44">text-display · 2.75rem</code>
+                    <p class="font-display text-3xl font-bold sm:text-display">Tecnologia offshore</p>
+                </li>
+                <li class="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:gap-6">
+                    <code class="shrink-0 self-start sm:w-44">text-secao · 2rem</code>
+                    <p class="font-display text-2xl font-bold text-primaria-600 md:text-secao">Projetos em Destaque</p>
+                </li>
+                <li class="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:gap-6">
+                    <code class="shrink-0 self-start sm:w-44">text-xl · 1.25rem</code>
+                    <p class="font-display text-xl font-bold">Controlador de Sistema Antifurto</p>
+                </li>
+                <li class="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:gap-6">
+                    <code class="shrink-0 self-start sm:w-44">text-base · 1rem</code>
+                    <p>Estudante de Engenharia de Controle e Automação na UNIFEI.</p>
+                </li>
+                <li class="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:gap-6">
+                    <code class="shrink-0 self-start sm:w-44">text-sm · 0.875rem</code>
+                    <p class="text-sm text-texto-suave">Texto de apoio, legendas e mensagens de ajuda.</p>
+                </li>
+                <li class="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:gap-6">
+                    <code class="shrink-0 self-start sm:w-44">text-xs · 0.75rem</code>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Badges e rótulos</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="espacamentos" class="mx-auto max-w-conteudo scroll-mt-32 px-gutter py-secao-sm sm:scroll-mt-20 md:py-secao" aria-labelledby="espacamentos-titulo">
+            <header class="mb-cartao flex flex-col gap-2">
+                <h2 id="espacamentos-titulo" class="text-2xl text-primaria-600 md:text-secao">Espaçamentos, raios e sombras</h2>
+                <p class="max-w-prose text-texto-suave">Os valores repetidos no CSS da Semana 2 viraram tokens com nome, usados em <code>p-</code>, <code>m-</code>, <code>gap-</code> e <code>w-</code>.</p>
+            </header>
+
+            <div class="grid gap-grade lg:grid-cols-2">
+                <article class="card gap-4">
+                    <h3 class="text-lg">Espaçamentos</h3>
+                    <ul class="flex flex-col gap-4">
+                        <li class="flex items-center gap-4"><span class="h-4 w-grade shrink-0 rounded bg-primaria-500"></span><code>grade · 1.5rem</code><span class="text-sm text-texto-suave">gap de cards</span></li>
+                        <li class="flex items-center gap-4"><span class="h-4 w-cartao shrink-0 rounded bg-primaria-500"></span><code>cartao · 2rem</code><span class="text-sm text-texto-suave">padding de card</span></li>
+                        <li class="flex items-center gap-4"><span class="h-4 w-secao-sm shrink-0 rounded bg-primaria-500"></span><code>secao-sm · 3rem</code><span class="text-sm text-texto-suave">seção (mobile)</span></li>
+                        <li class="flex items-center gap-4"><span class="h-4 w-secao shrink-0 rounded bg-primaria-500"></span><code>secao · 4rem</code><span class="text-sm text-texto-suave">seção (desktop)</span></li>
+                        <li class="flex items-center gap-4"><span class="h-4 w-16 shrink-0 rounded bg-primaria-200"></span><code>gutter · 5%</code><span class="text-sm text-texto-suave">laterais da seção</span></li>
+                    </ul>
+                    <p class="text-sm text-texto-suave">Larguras: <code>max-w-conteudo</code> (1200px) e <code>max-w-leitura</code> (1000px).</p>
+                </article>
+
+                <div class="grid gap-grade sm:grid-cols-2 lg:grid-cols-1">
+                    <article class="card gap-4">
+                        <h3 class="text-lg">Raios</h3>
+                        <ul class="flex flex-wrap gap-4 text-center">
+                            <li class="flex flex-col items-center gap-2"><span class="h-14 w-14 rounded-botao bg-primaria-100 ring-1 ring-inset ring-primaria-300"></span><code>botao</code></li>
+                            <li class="flex flex-col items-center gap-2"><span class="h-14 w-14 rounded-midia bg-primaria-100 ring-1 ring-inset ring-primaria-300"></span><code>midia</code></li>
+                            <li class="flex flex-col items-center gap-2"><span class="h-14 w-14 rounded-cartao bg-primaria-100 ring-1 ring-inset ring-primaria-300"></span><code>cartao</code></li>
+                            <li class="flex flex-col items-center gap-2"><span class="h-14 w-14 rounded-full bg-primaria-100 ring-1 ring-inset ring-primaria-300"></span><code>full</code></li>
+                        </ul>
+                    </article>
+                    <article class="card gap-4">
+                        <h3 class="text-lg">Sombras</h3>
+                        <ul class="grid grid-cols-3 gap-4 text-center">
+                            <li class="flex flex-col items-center gap-2"><span class="h-14 w-full rounded-midia bg-superficie shadow-header"></span><code>header</code></li>
+                            <li class="flex flex-col items-center gap-2"><span class="h-14 w-full rounded-midia bg-superficie shadow-cartao"></span><code>cartao</code></li>
+                            <li class="flex flex-col items-center gap-2"><span class="h-14 w-full rounded-midia bg-superficie shadow-cartao-hover"></span><code class="whitespace-nowrap">cartao-hover</code></li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="componentes" class="mx-auto max-w-conteudo scroll-mt-32 px-gutter py-secao-sm sm:scroll-mt-20 md:py-secao" aria-labelledby="componentes-titulo">
+            <header class="mb-cartao flex flex-col gap-2">
+                <h2 id="componentes-titulo" class="text-2xl text-primaria-600 md:text-secao">Componentes</h2>
+                <p class="max-w-prose text-texto-suave">Classe base + modificador, definidos em <code>@layer components</code> no <code>src/input.css</code>. Use <kbd class="rounded border border-borda-forte/40 bg-superficie px-1.5 font-mono text-xs">Tab</kbd> para ver os estados de foco.</p>
+            </header>
+
+            <div class="flex flex-col gap-secao-sm">
+
+                <article id="botoes" class="scroll-mt-32 sm:scroll-mt-20" aria-labelledby="botoes-titulo">
+                    <h3 id="botoes-titulo" class="mb-4 text-xl text-texto">Botão <code>.btn</code></h3>
+                    <div class="card gap-6">
+                        <div class="flex flex-col gap-2">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Variantes</p>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <button type="button" class="btn btn-primario">Primário</button>
+                                <button type="button" class="btn btn-secundario">Secundário</button>
+                                <button type="button" class="btn btn-fantasma">Fantasma</button>
+                                <button type="button" class="btn btn-perigo">Perigo</button>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Tamanho, forma e estado</p>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <button type="button" class="btn btn-primario btn-sm">
+                                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                                    Nova tarefa
+                                </button>
+                                <a href="https://github.com/viniciusreis81" target="_blank" rel="noopener" class="btn btn-secundario btn-pilula">GitHub (link)</a>
+                                <button type="button" class="btn btn-primario" disabled>Desabilitado</button>
+                            </div>
+                        </div>
+                        <pre><code>&lt;button class="btn btn-primario"&gt;Salvar&lt;/button&gt;
+&lt;button class="btn btn-perigo btn-sm"&gt;Excluir&lt;/button&gt;
+&lt;a class="btn btn-secundario btn-pilula" href="#"&gt;LinkedIn&lt;/a&gt;</code></pre>
+                    </div>
+                </article>
+
+                <article id="cards" class="scroll-mt-32 sm:scroll-mt-20" aria-labelledby="cards-titulo">
+                    <h3 id="cards-titulo" class="mb-4 text-xl text-texto">Card <code>.card</code></h3>
+
+                    <div class="grid gap-grade sm:grid-cols-2 lg:grid-cols-3">
+                        <div class="card gap-4">
+                            <p><code>.card</code></p>
+                            <h4 class="text-xl">Hardware e Embarcados</h4>
+                            <ul class="flex flex-col gap-2 text-sm">
+                                <li>Microcontroladores (ESP32 e Arduino)</li>
+                                <li>Eletrônica Digital (Intel Quartus Prime)</li>
+                            </ul>
+                            <div class="mt-auto flex flex-wrap gap-2">
+                                <span class="badge badge-primaria">ESP32</span>
+                                <span class="badge badge-primaria">FPGA</span>
+                            </div>
+                        </div>
+
+                        <div class="card card-interativo gap-4">
+                            <p><code>.card .card-interativo</code></p>
+                            <div class="grid aspect-video place-items-center rounded-midia bg-midia text-primaria-600" aria-hidden="true">
+                                <svg class="h-12 w-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+                            </div>
+                            <h4 class="text-xl">Sistema Antifurto (ESP32)</h4>
+                            <p class="text-sm text-texto-suave">Controle de acesso com conectividade Wi-Fi.</p>
+                            <a href="https://github.com/viniciusreis81" target="_blank" rel="noopener" class="btn btn-primario btn-sm mt-auto self-start">Ver repositório</a>
+                        </div>
+
+                        <div class="card card-destaque gap-2 sm:col-span-2 lg:col-span-1">
+                            <p class="mb-2"><code>.card .card-destaque</code></p>
+                            <h4 class="text-xl">Trainee Desktop</h4>
+                            <p class="font-semibold text-primaria-700">Asimov Jr.</p>
+                            <p class="text-sm italic text-texto-suave">2026 — Presente</p>
+                            <p class="text-sm">Capacitação em Python, C, HTML/CSS, TypeScript, Angular e Tailwind.</p>
+                        </div>
+                    </div>
+
+                    <h4 class="mb-4 mt-cartao text-base text-texto">Composição: tarefa (prévia do Angular)</h4>
+                    <div class="grid gap-grade md:grid-cols-2">
+                        <div class="card card-interativo gap-4">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <h5 class="font-display text-lg font-bold leading-tight">Simular lógica do robô no Quartus</h5>
+                                    <p class="text-sm text-texto-suave">Prazo: 12/12/2026</p>
+                                </div>
+                                <span class="badge badge-erro">Alta</span>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="badge badge-alerta"><span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></span>Em andamento</span>
+                                <span class="badge badge-primaria">FPGA</span>
+                            </div>
+                            <div class="mt-auto flex flex-wrap gap-2 border-t border-borda pt-4">
+                                <button type="button" class="btn btn-primario btn-sm">Concluir</button>
+                                <button type="button" class="btn btn-fantasma btn-sm">Editar</button>
+                                <button type="button" class="btn btn-perigo btn-sm sm:ml-auto">Excluir</button>
+                            </div>
+                        </div>
+
+                        <div class="card card-interativo gap-4">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <h5 class="font-display text-lg font-bold leading-tight text-texto-suave line-through">Escrever README da Semana 4</h5>
+                                    <p class="text-sm text-texto-suave">Prazo: 08/12/2026</p>
+                                </div>
+                                <span class="badge badge-info">Baixa</span>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="badge badge-sucesso"><span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></span>Concluída</span>
+                                <span class="badge badge-primaria">Docs</span>
+                            </div>
+                            <div class="mt-auto flex flex-wrap gap-2 border-t border-borda pt-4">
+                                <button type="button" class="btn btn-secundario btn-sm">Reabrir</button>
+                                <button type="button" class="btn btn-fantasma btn-sm">Editar</button>
+                                <button type="button" class="btn btn-perigo btn-sm sm:ml-auto">Excluir</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <pre class="mt-grade"><code>&lt;article class="card card-interativo"&gt;...&lt;/article&gt;
+&lt;article class="card card-destaque"&gt;...&lt;/article&gt;</code></pre>
+                </article>
+
+                <article id="inputs" class="scroll-mt-32 sm:scroll-mt-20" aria-labelledby="inputs-titulo">
+                    <h3 id="inputs-titulo" class="mb-4 text-xl text-texto">Input <code>.input</code> + <code>.rotulo</code></h3>
+                    <div class="card gap-6">
+                        <div class="grid gap-grade sm:grid-cols-2">
+                            <div>
+                                <label for="ds-titulo" class="rotulo">Título da tarefa</label>
+                                <input id="ds-titulo" type="text" class="input" placeholder="Ex.: Montar protótipo no Figma" aria-describedby="ds-titulo-ajuda">
+                                <p id="ds-titulo-ajuda" class="mt-1.5 text-xs text-texto-suave">Máximo de 60 caracteres.</p>
+                            </div>
+                            <div>
+                                <label for="ds-email" class="rotulo">E-mail</label>
+                                <input id="ds-email" type="email" class="input" placeholder="voce@email.com" autocomplete="email">
+                            </div>
+                            <div>
+                                <label for="ds-prioridade" class="rotulo">Prioridade</label>
+                                <select id="ds-prioridade" class="input">
+                                    <option>Baixa</option>
+                                    <option selected>Média</option>
+                                    <option>Alta</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="ds-prazo" class="rotulo">Prazo (com erro)</label>
+                                <input id="ds-prazo" type="text" class="input" value="31/02/2026" aria-invalid="true" aria-describedby="ds-prazo-erro">
+                                <p id="ds-prazo-erro" class="mt-1.5 text-xs font-semibold text-erro-forte">Informe uma data válida.</p>
+                            </div>
+                            <div>
+                                <label for="ds-responsavel" class="rotulo">Responsável (desabilitado)</label>
+                                <input id="ds-responsavel" type="text" class="input" value="Vinícius Reis" disabled>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label for="ds-descricao" class="rotulo">Descrição</label>
+                                <textarea id="ds-descricao" rows="3" class="input resize-y" placeholder="Detalhes da tarefa..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-2">
+                            <label for="ds-filtro" class="rotulo mb-0">Filtro (input + botão)</label>
+                            <div class="flex flex-col gap-3 sm:flex-row">
+                                <input id="ds-filtro" type="search" class="input sm:flex-1" placeholder="Buscar tarefas...">
+                                <button type="button" class="btn btn-primario">Filtrar</button>
+                            </div>
+                        </div>
+
+                        <pre><code>&lt;label for="titulo" class="rotulo"&gt;Título&lt;/label&gt;
+&lt;input id="titulo" class="input" aria-invalid="true"&gt;
+&lt;select class="input"&gt;...&lt;/select&gt;</code></pre>
+                    </div>
+                </article>
+
+                <article id="badges" class="scroll-mt-32 sm:scroll-mt-20" aria-labelledby="badges-titulo">
+                    <h3 id="badges-titulo" class="mb-4 text-xl text-texto">Badge <code>.badge</code></h3>
+                    <div class="card gap-6">
+                        <div class="grid gap-6 md:grid-cols-3">
+                            <div class="flex flex-col gap-2">
+                                <p class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Status</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="badge badge-neutro"><span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></span>Pendente</span>
+                                    <span class="badge badge-alerta"><span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></span>Em andamento</span>
+                                    <span class="badge badge-sucesso"><span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></span>Concluída</span>
+                                    <span class="badge badge-erro"><span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></span>Atrasada</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <p class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Prioridade</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="badge badge-info">Baixa</span>
+                                    <span class="badge badge-alerta">Média</span>
+                                    <span class="badge badge-erro">Alta</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <p class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Tecnologias</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="badge badge-primaria">C</span>
+                                    <span class="badge badge-primaria">Python</span>
+                                    <span class="badge badge-primaria">HTML5 e CSS3</span>
+                                    <span class="badge badge-primaria">Git e GitHub</span>
+                                </div>
+                            </div>
+                        </div>
+                        <pre><code>&lt;span class="badge badge-sucesso"&gt;Concluída&lt;/span&gt;
+&lt;span class="badge badge-erro"&gt;Alta&lt;/span&gt;</code></pre>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-borda">
+        <p class="mx-auto max-w-conteudo px-gutter py-cartao text-center text-sm text-texto-suave">
+            &copy; 2026 - Vinicius Reis. Design system do Portfólio v2 · Capacitação Desktop da Asimov Jr.
+        </p>
+    </footer>
+
+</body>
+</html>
