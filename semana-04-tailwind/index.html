@@ -49,9 +49,8 @@
             <div class="pointer-events-none absolute -right-32 -top-32 -z-10 h-80 w-80 rounded-full bg-primaria-500/15 blur-3xl sm:h-[28rem] sm:w-[28rem]" aria-hidden="true"></div>
             <div class="pointer-events-none absolute -bottom-40 -left-32 -z-10 h-80 w-80 rounded-full bg-info-claro blur-3xl" aria-hidden="true"></div>
 
-            <div class="mx-auto grid max-w-conteudo gap-secao-sm px-gutter py-secao-sm md:py-secao lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-center lg:gap-secao">
-
-                <div class="flex min-w-0 flex-col gap-6">
+            <div class="mx-auto grid max-w-conteudo gap-secao-sm px-gutter py-secao-sm md:pt-secao md:pb-cartao lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-start lg:gap-secao">
+                <div class="flex min-w-0 flex-col gap-6 lg:pt-2">
                     <div class="flex flex-wrap gap-2">
                         <span class="badge badge-primaria whitespace-normal bg-superficie/80 shadow-cartao backdrop-blur">
                             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
@@ -134,20 +133,19 @@
                     </ul>
                 </div>
 
-                <aside class="card card-destaque min-w-0 gap-6 shadow-cartao-hover transition-all duration-300 hover:shadow-lg" aria-labelledby="perfil-titulo">
-                    <div class="grid gap-6 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] md:items-start lg:grid-cols-1">
-                        <figure class="group relative mx-auto w-full max-w-sm md:max-w-none">
+                <aside class="card card-destaque min-w-0 gap-6 shadow-cartao-hover transition-all duration-300 hover:shadow-lg lg:p-6" aria-labelledby="perfil-titulo">
+                    <div class="grid gap-6 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] md:items-start lg:grid-cols-1">
+                        <figure class="group relative mx-auto w-full max-w-[20rem] sm:max-w-xs md:max-w-none">
                             <div class="absolute -inset-3 -z-10 rounded-[1.5rem] bg-primaria-500/15 blur-2xl transition-all duration-300 group-hover:bg-primaria-500/25" aria-hidden="true"></div>
 
-                            <div class="relative aspect-[4/5] overflow-hidden rounded-cartao border border-primaria-500/30 bg-gradient-to-br from-primaria-500 via-primaria-700 to-info shadow-cartao-hover ring-4 ring-superficie transition-all duration-300 group-hover:-translate-y-1 group-hover:scale-[1.02] group-hover:shadow-lg lg:aspect-square">
-                                <div class="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.18)_1px,transparent_1px)] bg-[size:1rem_1rem]" aria-hidden="true"></div>
+                            <div class="relative aspect-[4/5] overflow-hidden rounded-cartao border border-primaria-500/30 bg-gradient-to-br from-primaria-500 via-primaria-700 to-info shadow-cartao-hover ring-4 ring-superficie transition-all duration-300 group-hover:-translate-y-1 group-hover:scale-[1.02] group-hover:shadow-lg lg:aspect-[9/7]">
                                 <div class="absolute inset-0 grid place-items-center" aria-hidden="true">
                                     <span class="font-display text-6xl font-bold tracking-tight text-white/90">VR</span>
                                 </div>
 
-                                <img src="./assets/img/perfil.jpeg" alt="Foto de perfil de Vinícius Reis" width="960" height="1280" class="absolute inset-0 h-full w-full object-cover object-[50%_28%] text-transparent transition-transform duration-500 group-hover:scale-105" onerror="this.hidden = true">
+                                <img src="./assets/img/perfil.jpeg" alt="Foto de perfil de Vinícius Reis" width="960" height="1280" class="absolute inset-0 h-full w-full object-cover object-[50%_28%]  lg:object-[50%_17%] text-transparent transition-transform duration-500 group-hover:scale-105" onerror="this.hidden = true ">
 
-                                <div class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-texto/85 via-texto/30 to-transparent" aria-hidden="true"></div>
+                                <div class="absolute inset-x-0 bottom-0 h-2/5  lg:h-1/3 bg-gradient-to-t from-texto/85 via-texto/30 to-transparent" aria-hidden="true"></div>
 
                                 <span class="badge badge-sucesso absolute left-3 top-3 bg-superficie/90 shadow-cartao backdrop-blur">
                                     <span class="relative flex h-2 w-2" aria-hidden="true">
@@ -168,13 +166,13 @@
                             </div>
                         </figure>
 
-                        <div class="flex min-w-0 flex-col gap-5">
+                        <div class="flex min-w-0 flex-col gap-5 lg:gap-4">
                             <div class="flex items-center justify-between gap-3">
                                 <h2 id="perfil-titulo" class="text-xl text-texto">Perfil atual</h2>
                                 <span class="badge badge-neutro font-mono">2026</span>
                             </div>
 
-                            <dl class="flex flex-col gap-4 text-sm">
+                            <dl class="flex flex-col gap-4 text-sm lg:gap-3">
                                 <div class="flex gap-3">
                                     <span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-botao bg-primaria-50 text-primaria-700" aria-hidden="true">
                                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
@@ -252,7 +250,7 @@
 
             </div>
 
-            <div class="hidden justify-center pb-cartao lg:flex">
+            <div class="hidden justify-center pb-6 lg:flex">
                 <a href="#sobre" class="btn btn-fantasma btn-sm rounded-full text-texto-suave">
                     Role para conhecer mais
                     <svg class="h-4 w-4 motion-safe:animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
