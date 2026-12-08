@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfólio de Vinícius Reis, estudante de Engenharia de Controle e Automação na UNIFEI: software, sistemas embarcados e sistemas de automação e controle.">
+    <title>Portfólio - Vinícius Reis</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./src/output.css">
+    <script src="./src/js/main.js" defer></script>
+</head>
+<body class="min-h-screen">
+
+    <a href="#conteudo" class="btn btn-primario btn-sm sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-[60]">Pular para o conteúdo</a>
+
+    <header class="sticky top-0 z-50 border-b border-borda bg-superficie/90 shadow-header backdrop-blur">
+        <div class="mx-auto grid max-w-conteudo grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-gutter py-3 md:grid-cols-[auto_minmax(0,1fr)_auto]">
+            <a href="#inicio" class="col-start-1 row-start-1 shrink-0 justify-self-start whitespace-nowrap font-display text-lg font-bold text-texto">
+                Vinícius<span class="text-primaria-600">.dev</span>
+            </a>
+
+            <nav aria-label="Navegação principal" class="col-span-2 row-start-2 min-w-0 md:col-span-1 md:col-start-2 md:row-start-1 md:justify-self-end">
+                <ul class="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1 md:pb-0">
+                    <li><a href="#sobre" class="btn btn-fantasma btn-sm">Sobre</a></li>
+                    <li><a href="#habilidades" class="btn btn-fantasma btn-sm">Habilidades</a></li>
+                    <li><a href="#projetos" class="btn btn-fantasma btn-sm">Projetos</a></li>
+                    <li><a href="#contato" class="btn btn-fantasma btn-sm">Contato</a></li>
+                </ul>
+            </nav>
+
+            <div id="acoes-header" class="col-start-2 row-start-1 flex items-center justify-end gap-2 md:col-start-3">
+                <a href="./design-system.html" class="btn btn-secundario btn-sm">Design System</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo">
+
+        <section id="inicio" class="scroll-mt-32 bg-gradient-to-b from-primaria-50 to-fundo md:scroll-mt-20" aria-labelledby="inicio-titulo">
+            <div class="mx-auto grid max-w-conteudo gap-cartao px-gutter py-secao-sm md:py-secao lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-secao">
+
+                <div class="flex min-w-0 flex-col gap-6">
+                    <div class="flex flex-wrap gap-2">
+                        <span class="badge badge-primaria whitespace-normal">Engenharia de Controle e Automação · UNIFEI</span>
+                        <span class="badge badge-info">Trainee Desktop · Asimov Jr.</span>
+                    </div>
+
+                    <h1 id="inicio-titulo" class="flex flex-col gap-3 font-display text-4xl text-texto sm:text-display">
+                        <span>Olá, eu sou <span class="text-primaria-600">Vinícius</span></span>
+                        <span class="text-xl font-semibold leading-snug text-texto-suave sm:text-2xl">Software, sistemas embarcados e automação industrial.</span>
+                    </h1>
+
+                    <p class="max-w-prose text-texto-suave">
+                        Estudante de Engenharia de Controle e Automação apaixonado por tecnologia. Busco usar a programação,
+                        eletrônica digital e programação embarcada para construir soluções que otimizem processos complexos.
+                    </p>
+
+                    <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                        <a href="#projetos" class="btn btn-primario">Ver projetos</a>
+                        <a href="#contato" class="btn btn-secundario btn-pilula">Fale comigo</a>
+                    </div>
+                </div>
+
+                <aside class="card card-destaque min-w-0 gap-5" aria-labelledby="perfil-titulo">
+                    <div class="flex items-center justify-between gap-3">
+                        <h2 id="perfil-titulo" class="text-xl text-texto">Perfil atual</h2>
+                        <span class="badge badge-sucesso">
+                            <span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></span>
+                            Atual
+                        </span>
+                    </div>
+
+                    <dl class="flex flex-col gap-4 text-sm">
+                        <div class="flex flex-col gap-0.5">
+                            <dt class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Graduação</dt>
+                            <dd class="font-semibold text-texto">Engenharia de Controle e Automação · UNIFEI</dd>
+                        </div>
+                        <div class="flex flex-col gap-0.5">
+                            <dt class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Atuação</dt>
+                            <dd class="text-texto">Trainee Desktop na <span class="font-semibold text-primaria-700">Asimov Jr.</span> e diretoria de Eventos do CAECA</dd>
+                        </div>
+                        <div class="flex flex-col gap-0.5">
+                            <dt class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Objetivo</dt>
+                            <dd class="text-texto">Tecnologia para o setor de Óleo e Gás (offshore)</dd>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <dt class="text-xs font-semibold uppercase tracking-wider text-texto-suave">Foco técnico</dt>
+                            <dd class="flex flex-wrap gap-2">
+                                <span class="badge badge-primaria">C</span>
+                                <span class="badge badge-primaria">Python</span>
+                                <span class="badge badge-primaria">ESP32</span>
+                                <span class="badge badge-info">Quartus / FPGA</span>
+                                <span class="badge badge-sucesso">TypeScript</span>
+                                <span class="badge badge-sucesso">HTML e Tailwind</span>
+                            </dd>
+                        </div>
+                    </dl>
+                </aside>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-borda">
+        <div class="mx-auto flex max-w-conteudo flex-col items-center gap-2 px-gutter py-cartao text-center text-sm text-texto-suave sm:flex-row sm:justify-between sm:text-left">
+            <p>&copy; 2026 - Vinicius Reis. Desenvolvido para a Capacitação Desktop da Asimov Jr.</p>
+            <a href="./design-system.html" class="font-semibold text-primaria-700 transition duration-300 hover:text-primaria-800 focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaria-500 focus-visible:ring-offset-2 focus-visible:ring-offset-fundo">Design System</a>
+        </div>
+    </footer>
+
+</body>
+</html>
